@@ -1,0 +1,655 @@
+/* The Kit window and its approved animation (never change it), the leather frame (kwin) and the
+   parchment categories (kparch, catb, ctab), copied from bundle.css in its order. */
+@media (hover: hover) {
+  .catb:hover .islot {
+    box-shadow:
+      0 0 0 3px rgba(255, 138, 61, 0.45),
+      0 14px 30px rgba(255, 138, 61, 0.28);
+  }
+  .catb:hover .islot img {
+    transform: scale(1.06);
+  }
+}
+.ctab {
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .ctab:hover {
+    border-color: var(--line-hover) !important;
+    background: var(--surface-button-hover) !important;
+  }
+}
+/* Entrance once, then a 7.0 s cycle, piece by piece */
+@keyframes k-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes k-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes k-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes k-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  1.14% {
+    opacity: 1;
+  }
+  12.14% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  13.29% {
+    opacity: 0;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes k-flash {
+  0%,
+  21.86% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 2px 8px rgba(28, 26, 72, 0.2);
+  }
+  23.86% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 0 0 2px rgba(255, 214, 150, 0.9),
+      0 0 26px 6px rgba(255, 176, 112, 0.5);
+  }
+  35.00% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 2px 8px rgba(28, 26, 72, 0.2);
+  }
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 2px 8px rgba(28, 26, 72, 0.2);
+  }
+}
+@keyframes k-done {
+  0%,
+  21.86% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  24.14% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  26.71% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  52.86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  57.14% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes k-bump {
+  0%,
+  22.14% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  24.43% {
+    transform: scale(1.045);
+    filter: brightness(1.32) saturate(1.1);
+  }
+  30.00% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+@keyframes k-wave {
+  0%,
+  22.14% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  22.86% {
+    opacity: 0.9;
+    transform: scale(1.01);
+  }
+  35.71% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+@keyframes k-spark {
+  0%,
+  22.14% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(0) scale(1);
+  }
+  23.00% {
+    opacity: 1;
+  }
+  34.29% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--r)) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--r)) scale(0.35);
+  }
+}
+@keyframes k-ring {
+  0%,
+  21.86% {
+    opacity: 0;
+  }
+  23.86% {
+    opacity: 1;
+  }
+  36.43% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes k-circuit {
+  0%,
+  21.86% {
+    filter: none;
+  }
+  23.86% {
+    filter: brightness(1.9) drop-shadow(0 0 4px rgba(255, 200, 140, 0.9));
+  }
+  33.57% {
+    filter: none;
+  }
+  100% {
+    filter: none;
+  }
+}
+@keyframes k-sweep {
+  0%,
+  26.43% {
+    transform: translateX(-130%);
+  }
+  42.14% {
+    transform: translateX(130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+@keyframes k-breathe {
+  from {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+.kit1.pre .k-slot,
+.kit1.pre .k-prev {
+  opacity: 0;
+}
+.kit1.pre .k-lines {
+  clip-path: inset(0 100% 0 0);
+}
+.kit1.is-in .k-slot {
+  animation: k-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) both;
+}
+.kit1.is-in .k-lines {
+  animation:
+    k-wipe 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.15s both,
+    k-circuit 7s ease 0.7s infinite;
+}
+.kit1:not(.pre):not(.is-in) .k-lines {
+  animation: k-circuit 7s ease 0.7s infinite;
+}
+.kit1.is-in .k-prev {
+  animation: k-pop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+.kit1 .k-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: var(--gold-1);
+  box-shadow: 0 0 12px 3px rgba(255, 190, 110, 0.75);
+  opacity: 0;
+  offset-rotate: 0deg;
+  pointer-events: none;
+}
+.kit1 .k-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 1px rgba(255, 214, 150, 0.95),
+    0 0 48px 8px rgba(255, 176, 112, 0.45);
+}
+.kit1 .k-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  pointer-events: none;
+  opacity: 0;
+  border: 2px solid rgba(255, 214, 150, 0.85);
+}
+.kit1 .k-sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.kit1 .k-sparks i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gold-1);
+  box-shadow: 0 0 10px 2px rgba(255, 190, 110, 0.85);
+  opacity: 0;
+}
+.kit1 .k-done {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  height: 30px;
+  padding: 0 13px 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+  color: var(--on-gold);
+  font: 800 13px/30px var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 22px rgba(184, 116, 24, 0.45);
+  opacity: 0;
+  transform-origin: left center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.kit1 .k-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  transform: translateX(-130%);
+}
+.kit1:not(.pre) .k-dot {
+  animation: k-travel 7s cubic-bezier(0.45, 0, 0.85, 0.45) var(--d) infinite both;
+}
+.kit1:not(.pre) .k-slot .islot {
+  animation: k-flash 7s ease 0.7s infinite;
+}
+.kit1:not(.pre) .k-done {
+  animation: k-done 7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s infinite both;
+}
+.kit1:not(.pre) .k-prev .in img {
+  animation: k-bump 7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s infinite both;
+}
+.kit1:not(.pre) .k-wave {
+  animation: k-wave 7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s infinite both;
+}
+.kit1:not(.pre) .k-wave2 {
+  animation-delay: 0.88s;
+}
+.kit1:not(.pre) .k-sparks i {
+  animation: k-spark 7s cubic-bezier(0.15, 0.7, 0.3, 1) 0.7s infinite both;
+}
+.kit1:not(.pre) .k-ring {
+  animation: k-ring 7s ease 0.7s infinite both;
+}
+.kit1:not(.pre) .k-sheen {
+  animation: k-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) 0.7s infinite both;
+}
+.kit1.is-off * {
+  animation-play-state: paused !important;
+}
+.kit1 .k-light {
+  animation: k-breathe 6s ease-in-out infinite alternate;
+}
+.kit1 .k-prev .islot {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .kit1 .k-prev:hover .islot {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(255, 214, 150, 0.85),
+      0 18px 44px rgba(184, 116, 24, 0.38);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kit1 * {
+    animation: none !important;
+  }
+  .kit1 .k-dot,
+  .kit1 .k-ring,
+  .kit1 .k-wave,
+  .kit1 .k-sparks,
+  .kit1 .k-done {
+    display: none;
+  }
+}
+/* Frame of the Kit banner and the categories (the game window) */
+.kwin .k-fr {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 3;
+}
+.kwin .k-band {
+  inset: 0;
+  border-radius: 32px;
+  padding: 13px;
+  background: linear-gradient(
+    170deg,
+    var(--band-1) 0%,
+    var(--band-2) 38%,
+    var(--band-3) 72%,
+    var(--band-4) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.kwin .k-eo {
+  inset: 0;
+  border-radius: 32px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    var(--trim-1) 0%,
+    var(--trim-2) 20%,
+    var(--trim-3) 46%,
+    var(--trim-4) 70%,
+    var(--trim-5) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.kwin .k-ei {
+  inset: 13px;
+  border-radius: 19px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    var(--trim-1) 0%,
+    var(--trim-2) 20%,
+    var(--trim-3) 46%,
+    var(--trim-4) 70%,
+    var(--trim-5) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.kwin .k-rv {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--rivet-1) 0%,
+    var(--bronze-lit) 45%,
+    var(--rivet-3) 100%
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+.kit1.kwood .k-slot .islot {
+  background: linear-gradient(160deg, var(--wood-1) 0%, var(--wood-2) 55%, var(--wood-3) 100%);
+}
+/* Categories: stitched parchment (Fugura panel), the same in both themes */
+.kwin .kparch {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .10 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(
+      120% 150% at 50% 38%,
+      var(--parch-1) 0%,
+      var(--parch-2) 52%,
+      var(--parch-3) 86%,
+      var(--parch-4) 100%
+    );
+  border: 1px solid var(--parch-edge);
+  box-shadow: var(--shadow-parch);
+}
+.kwin .kparch::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed var(--parch-stitch);
+  border-radius: 13px;
+  pointer-events: none;
+}
+.kwin .kparch .islot {
+  background: linear-gradient(
+    160deg,
+    var(--bronze-1) 0%,
+    var(--bronze-2) 38%,
+    var(--bronze-3) 72%,
+    var(--bronze-4) 100%
+  );
+  box-shadow: var(--shadow-slot-bronze);
+}
+.kwin .kparch .islot .in {
+  background: var(--slot-well-warm);
+}
+@media (hover: hover) {
+  .kwin .kparch .catb:hover .islot {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 244, 210, 0.7),
+      0 0 0 3px rgba(222, 160, 60, 0.75),
+      0 12px 24px rgba(120, 70, 20, 0.35);
+  }
+}
+.kwin .kparch .catb:focus-visible {
+  outline: 2px solid var(--parch-focus);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+/* Categories of the parchment as the filter: toggle buttons on the home (aria-pressed), links on
+   the catalog (aria-current) */
+.kwin .kparch .catb {
+  position: relative;
+}
+/* the others step back; their names stay readable */
+.kwin .kparch .catb .islot {
+  transition:
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+.kwin .kparch.has-f .catb:not([aria-pressed='true'], [aria-current='true']) .islot {
+  opacity: 0.5;
+  filter: saturate(0.55);
+}
+.kwin .kparch.has-f .catb:not([aria-pressed='true'], [aria-current='true']) strong {
+  color: var(--parch-ink-2);
+}
+@media (hover: hover) {
+  .kwin .kparch.has-f .catb:not([aria-pressed='true'], [aria-current='true']):hover .islot {
+    opacity: 1;
+    filter: none;
+  }
+  .kwin .kparch.has-f .catb:not([aria-pressed='true'], [aria-current='true']):hover strong {
+    color: var(--parch-ink);
+  }
+}
+.kwin .kparch .catb:is([aria-pressed='true'], [aria-current='true']) .islot {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.7),
+    0 0 0 3px var(--bronze-lit),
+    0 0 22px rgba(240, 176, 74, 0.7),
+    0 10px 20px rgba(120, 70, 20, 0.32);
+}
+.kwin .kparch .catb:is([aria-pressed='true'], [aria-current='true']) strong {
+  color: var(--parch-active);
+}
+.kwin .kparch .catb:is([aria-pressed='true'], [aria-current='true'])::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 3px;
+  background: var(--gold-3);
+}
+/* The window and the scene's layout (inline styles of the artboards), on the home and the kit page */
+.kwin {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  padding-bottom: 32px;
+  background:
+    radial-gradient(48% 378px at 30% 259px, var(--leather-glow) 0%, rgba(232, 136, 58, 0) 72%),
+    linear-gradient(120deg, var(--leather-1) 0%, var(--leather-2) 50%, var(--leather-3) 100%);
+  box-shadow: var(--shadow-window);
+}
+.k-grid {
+  position: absolute;
+  inset: 0;
+  /* only drawn: on tablets it lies over the button of the kit */
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 220, 170, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 220, 170, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 75% at 28% 45%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 75% at 28% 45%, #000 25%, transparent 75%);
+}
+.k-stage {
+  position: relative;
+  width: 580px;
+  height: 360px;
+}
+.k-stage .k-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.k-line {
+  fill: none;
+  stroke: var(--kit-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+.k-stage .k-slot {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 84px;
+}
+.k-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--kit-label);
+}
+.k-stage .k-prev {
+  position: absolute;
+  left: 180px;
+  top: 36px;
+  display: block;
+  line-height: 0;
+}
+/* Toggle buttons on the home, links on the catalog; both look like the artboard's links. */
+.catb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--parch-ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.catb strong {
+  font-size: 15px;
+}
+.k-rv-tl {
+  left: 9px;
+  top: 9px;
+}
+.k-rv-tr {
+  right: 9px;
+  top: 9px;
+}
+.k-rv-bl {
+  left: 9px;
+  bottom: 9px;
+}
+.k-rv-br {
+  right: 9px;
+  bottom: 9px;
+}

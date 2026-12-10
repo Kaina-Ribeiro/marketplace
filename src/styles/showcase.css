@@ -1,0 +1,549 @@
+/* Showcase ("Itens à venda"): quality colors, filter chips, grid, item card and its tooltip (bundle.css). */
+.q-co {
+  --qc: var(--quality-common);
+  --qd: var(--quality-common-text);
+  --qg: var(--quality-common-glow);
+  --qr: linear-gradient(
+    160deg,
+    var(--quality-common-1) 0%,
+    var(--quality-common-2) 50%,
+    var(--quality-common-3) 100%
+  );
+}
+.q-ra {
+  --qc: var(--quality-rare);
+  --qd: var(--quality-rare-text);
+  --qg: var(--quality-rare-glow);
+  --qr: linear-gradient(
+    160deg,
+    var(--quality-rare-1) 0%,
+    var(--quality-rare-2) 50%,
+    var(--quality-rare-3) 100%
+  );
+}
+.q-ex {
+  --qc: var(--quality-excellent);
+  --qd: var(--quality-excellent-text);
+  --qg: var(--quality-excellent-glow);
+  --qr: linear-gradient(
+    160deg,
+    var(--quality-excellent-1) 0%,
+    var(--quality-excellent-2) 50%,
+    var(--quality-excellent-3) 100%
+  );
+}
+.q-ep {
+  --qc: var(--quality-epic);
+  --qd: var(--quality-epic-text);
+  --qg: var(--quality-epic-glow);
+  --qr: linear-gradient(
+    160deg,
+    var(--quality-epic-1) 0%,
+    var(--quality-epic-2) 48%,
+    var(--quality-epic-3) 100%
+  );
+}
+.vit [hidden] {
+  display: none !important;
+}
+.vchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line-control);
+  background: var(--surface-card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.vchip.all {
+  padding: 0 18px;
+}
+.vchip img {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: var(--slot-well-warm);
+}
+@media (hover: hover) {
+  .vchip:hover {
+    border-color: var(--peach);
+  }
+}
+.vchip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ink-inverse);
+}
+.vchip:focus-visible,
+.icard:focus-visible {
+  outline: 3px solid var(--orange-ink);
+  outline-offset: 3px;
+}
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+.vempty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px dashed var(--line-strong);
+  font-size: 16px;
+}
+.vempty .vchip {
+  margin-top: 6px;
+}
+.icard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+@media (hover: hover) {
+  .icard:hover {
+    transform: translateY(-4px);
+  }
+}
+.icard:focus-visible {
+  z-index: 6;
+}
+@media (hover: hover) {
+  .icard:hover {
+    z-index: 6;
+  }
+}
+.itip {
+  position: absolute;
+  left: calc(100% - 14px);
+  top: 18px;
+  z-index: 20;
+  width: 232px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--tip-bg);
+  border: 1px solid var(--tip-edge);
+  box-shadow: var(--shadow-tip);
+  color: var(--tip-ink);
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    visibility 0.16s;
+  pointer-events: none;
+}
+.icard:focus-visible .itip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+@media (hover: hover) {
+  .icard:hover .itip {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+.vgrid .icard:nth-child(4n) .itip {
+  left: auto;
+  right: calc(100% - 14px);
+}
+.itip b {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--qc);
+  margin-bottom: 3px;
+}
+.itip .tq {
+  color: var(--qc);
+  font-weight: 700;
+}
+.itip em {
+  font-style: normal;
+  color: var(--tip-strong);
+  font-weight: 700;
+}
+.itip .tf {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--tip-rule);
+  color: var(--tip-foot);
+  font-size: 12px;
+}
+.islot.br {
+  background: linear-gradient(
+    160deg,
+    var(--bronze-1) 0%,
+    var(--bronze-2) 38%,
+    var(--bronze-3) 72%,
+    var(--bronze-4) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.7),
+    0 0 0 1px rgba(104, 62, 20, 0.45),
+    0 6px 14px rgba(90, 52, 18, 0.22),
+    0 0 22px var(--qg);
+}
+.islot.br .in {
+  background: var(--slot-well-warm);
+}
+@media (hover: hover) {
+  .icard:hover .islot img {
+    transform: scale(1.07);
+  }
+}
+.vr {
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--surface-card);
+  border: 1px solid var(--item-border);
+  box-shadow: var(--shadow-item);
+}
+@media (hover: hover) {
+  .vr:hover {
+    border-color: var(--item-border-hover);
+    box-shadow: var(--shadow-item-hover);
+  }
+}
+.vr .vr-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 156px;
+  border-radius: 14px;
+}
+.vr .vr-tile.parch {
+  background:
+    radial-gradient(46% 58% at 50% 55%, var(--qg) 0%, rgba(0, 0, 0, 0) 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .10 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--item-tile-1) 0%, var(--item-tile-2) 100%);
+  box-shadow: inset 0 0 0 1px rgba(138, 88, 34, 0.2);
+}
+.vr .vr-tile.parch::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.2px dashed var(--item-tile-stitch);
+  border-radius: 10px;
+  pointer-events: none;
+}
+/* The two badges at the top: the quality is always whole, and of a long tag only the words that
+   fit beside it stay. The others go to a second line, out of sight, so a number is never cut in half. */
+.vr .vr-badges {
+  position: absolute;
+  inset: 12px 12px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vr .vr-q {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--item-label);
+  box-shadow: 0 0 0 1px rgba(122, 74, 20, 0.18);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--parch-ink);
+}
+.vr .vr-q i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--qr);
+}
+.vr .vr-tag {
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 24px;
+  color: var(--item-tag);
+  background: linear-gradient(180deg, var(--item-tag-1), var(--item-tag-2));
+  box-shadow: inset 0 0 0 1px rgba(242, 196, 90, 0.55);
+}
+/* In a narrow tile the two badges have the size of the phone's, or they meet. */
+.vr .vr-tile {
+  container-type: inline-size;
+}
+@container (max-width: 212px) {
+  .vr .vr-badges {
+    inset: 6px 6px auto;
+    gap: 4px;
+  }
+  .vr .vr-q,
+  .vr .vr-tag {
+    height: 22px;
+    padding: 0 6px;
+    font-size: 11px;
+    letter-spacing: -0.01em;
+  }
+  .vr .vr-q {
+    gap: 4px;
+  }
+  .vr .vr-q i {
+    width: 7px;
+    height: 7px;
+  }
+  .vr .vr-tag {
+    line-height: 22px;
+  }
+}
+.vr .vr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 10px 8px;
+  flex: 1;
+}
+.vr .of-cat {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.vr .of-name {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--qd);
+  min-height: 2.6em;
+  text-wrap: balance;
+}
+.vr .of-seller {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.vr .av {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--avatar-a), var(--avatar-b));
+}
+.vr .of-rate {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.vr .of-foot {
+  display: flex;
+  /* for a price longer than that */
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--item-foot-line);
+}
+.vr .of-price {
+  display: flex;
+  flex-direction: column;
+  padding-top: 2px;
+}
+.vr .of-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.vr .of-del {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.vr .vr-body {
+  margin-top: 0;
+  container-type: inline-size;
+}
+/* In a narrow card a price like R$ 1.299,90 and the delivery do not fit side by side: one under the other,
+   in every card of the row, so their lines match. */
+@container (max-width: 230px) {
+  .vr .of-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .vr .of-side {
+    align-items: flex-start;
+    gap: 3px;
+  }
+}
+.vgrid .vr {
+  min-height: 100%;
+}
+/* Showcase header, count and the active filter pill */
+.vhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.vright {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.vcount {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.vpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 5px 0 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-size: 14px;
+  font-weight: 700;
+}
+.vpill :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--pill-button);
+  color: var(--ink-inverse);
+  cursor: pointer;
+}
+/* a finger needs more than the small circle */
+.vpill :is(button, a) {
+  position: relative;
+}
+.vpill :is(button, a)::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+@media (hover: hover) {
+  .vpill :is(button, a):hover {
+    background: var(--pill-button-hover);
+  }
+}
+.vmorebar {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+.vit[data-all='1'] .vmorebar,
+.vit:not([data-f='all']) .vmorebar {
+  display: none;
+}
+.vmore {
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1px solid var(--item-more-border);
+  background: var(--surface-card);
+  font: 800 16px var(--font-sans);
+  color: var(--item-more-ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-more);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+@media (hover: hover) {
+  .vmore:hover {
+    border-color: var(--item-border-hover);
+    box-shadow:
+      0 0 0 3px rgba(232, 174, 68, 0.26),
+      0 8px 20px rgba(74, 44, 16, 0.1);
+  }
+}
+.vmore:focus-visible {
+  outline: 3px solid var(--orange-ink);
+  outline-offset: 2px;
+}
+/* Attribute tooltip: its side depends on the visible column (the page marks .tip-l on hover) */
+.vgrid .icard:nth-child(4n) .itip {
+  left: calc(100% - 14px);
+  right: auto;
+}
+.vgrid .icard.tip-l .itip {
+  left: auto;
+  right: calc(100% - 14px);
+}
+/* The art moves 8 px down so the corner tag ("Por unidade") does not touch it */
+.vr .vr-tile {
+  padding-top: 16px;
+}
+/* Dark: the showcase's bronze slot swaps its shadow (it carries the quality glow, so it lives here) */
+[data-theme='dark'] .islot.br {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 0 22px var(--qg);
+}
+.vr .pr.vr-price {
+  font-size: 26px;
+}
+.vempty strong {
+  color: var(--ink);
+}
+.vempty span {
+  color: var(--ink-2);
+}

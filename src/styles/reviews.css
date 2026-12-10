@@ -1,0 +1,416 @@
+/* Reviews: "Avaliações" of the item and kit pages (it-*, Item.dc.html) and "Avaliar o item" of the order
+   (pd-r*, Pedido.dc.html). Not in the artboards [proposal]: the section without reviews, the button for the
+   other ones, the comment's length, changing a review and everything that says it was not sent. */
+
+/* the section of the item's page */
+.it-card {
+  margin-top: 12px;
+  padding: 24px 26px;
+  border-radius: var(--radius-tile);
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+}
+.it-reviews {
+  /* Over the shadow of the card above. */
+  position: relative;
+  padding: 18px 22px;
+}
+.it-h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  scroll-margin-top: 24px;
+}
+.it-h3:focus {
+  outline: none;
+}
+.it-h3 span {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+.it-rnone {
+  margin: 6px 0 2px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.it-rlist {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* one review, on both pages */
+.it-rev {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+}
+.it-rev + .it-rev {
+  border-top: 1px solid var(--line-soft);
+}
+.it-rev:focus {
+  outline: none;
+}
+.it-rev > div {
+  flex: 1;
+  min-width: 0;
+}
+.it-uav {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--violet-deep);
+  background: var(--violet-tint);
+}
+.it-rh {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+  font-size: 15px;
+}
+.it-rh strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.it-rh span {
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+.it-rst {
+  margin: 1px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  color: var(--ink-faint);
+}
+.it-reviews .it-rst {
+  font-size: 14.5px;
+}
+.it-rst span:first-child {
+  color: var(--star);
+}
+.it-rtx {
+  margin: 2px 0 0;
+  max-width: 68ch;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.it-rmore {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 0 -6px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  background: none;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--violet);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .it-rmore:hover {
+    color: var(--violet-deep);
+  }
+}
+
+/* the order's page */
+.pd-rlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--violet);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Beside the star, the line is only under the words. */
+.pd-rlink:has(.star) {
+  text-decoration: none;
+}
+.pd-rlink .star + span {
+  text-decoration: underline;
+}
+@media (hover: hover) {
+  .pd-rlink:hover {
+    color: var(--violet-deep);
+  }
+}
+/* A line of its own inside pd-done-row, whose gap is 8px of the artboard's 14. */
+.pd-rwrap {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-top: 6px;
+}
+.pd-rate,
+.pd-rdone {
+  max-width: 560px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line-soft);
+  box-sizing: border-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pd-rate,
+  .pd-rdone {
+    animation: pd-rin 0.22s ease-out;
+  }
+}
+@keyframes pd-rin {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.pd-rate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pd-rate-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pd-rate-h span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.pd-stars {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* The first star, not its empty square, lines up with the text. */
+  margin-left: -10px;
+}
+.pd-star {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-faint);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pd-star.is-on {
+  color: var(--star);
+}
+.pd-star > span {
+  transition: transform 0.12s ease-out;
+}
+/* Under the mouse, the stars show what a click would choose. */
+@media (hover: hover) {
+  .pd-stars:has(.pd-star:hover) .pd-star {
+    color: var(--star);
+  }
+  .pd-stars .pd-star:hover ~ .pd-star {
+    color: var(--ink-faint);
+  }
+  .pd-star:hover > span {
+    transform: scale(1.14);
+  }
+}
+.pd-star:active > span {
+  transform: scale(0.92);
+}
+/* The square draws the focus of its radio, which is not seen. */
+.pd-star input {
+  opacity: 0;
+}
+.pd-star:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -2px;
+}
+.pd-rnote {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+/* Five stars take the whole width. */
+@media (max-width: 359px) {
+  .pd-stars {
+    flex-wrap: wrap;
+  }
+  /* with its place kept, so that the form does not jump with the first star */
+  .pd-rnote {
+    flex: 1 0 100%;
+    min-height: 21px;
+    margin-left: 12px;
+  }
+}
+.pd-rta {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 64px;
+  /* Grows with the text, where the browser can. */
+  field-sizing: content;
+  max-height: 260px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-field);
+  background: var(--surface-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+.pd-rta::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+.pd-rta:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px var(--violet-tint);
+}
+.pd-rleft {
+  margin: -4px 0 0;
+  align-self: flex-end;
+  font-size: 13px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.pd-rate .pd-err {
+  margin: 0;
+}
+.pd-ract {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.pd-btn-s {
+  height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+/* No star yet: it looks like the artboard's disabled button, but says what is missing. */
+.pd-btn.is-off {
+  background: var(--violet-tint);
+  color: var(--violet);
+}
+@media (hover: hover) {
+  .pd-btn.is-off:hover {
+    background: var(--violet-tint);
+    color: var(--violet);
+  }
+}
+[data-theme='dark'] .pd-btn.is-off {
+  color: #9c99c6;
+}
+.pd-rdone:focus {
+  outline: none;
+}
+.pd-rthx {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.pd-rthx strong {
+  color: var(--ink);
+}
+.pd-rthx a {
+  color: var(--violet);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .pd-rthx a:hover {
+    color: var(--violet-deep);
+  }
+}
+.pd-rdone .it-rev {
+  padding: 12px 0 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.pd-rdone > .pd-rlink {
+  margin: 4px 0 -8px 40px;
+}
+
+@media (max-width: 899px) {
+  .it-reviews {
+    order: 8;
+  }
+}
+@media (max-width: 599px) {
+  .it-card {
+    padding: 20px 18px;
+  }
+  .pd-rlink {
+    justify-content: center;
+  }
+  .pd-rwrap {
+    flex-basis: auto;
+  }
+  .pd-rate,
+  .pd-rdone {
+    padding: 14px;
+  }
+  .pd-stars {
+    margin-left: -12px;
+  }
+  .pd-star {
+    width: 44px;
+    height: 44px;
+  }
+  /* iPhones zoom into a field with smaller text. */
+  .pd-rta {
+    font-size: 16px;
+  }
+  .pd-ract {
+    width: 100%;
+  }
+  .pd-ract .pd-rlink {
+    width: 100%;
+  }
+}

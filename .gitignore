@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment (only the example is committed)
+.env
+.env.*
+!.env.example
+
+# Test output
+test-results
+playwright-report
+
+# Local agent scratch space
+.superpowers
+
+# Local visual-check screenshots
+.screenshots

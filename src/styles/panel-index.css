@@ -1,0 +1,8 @@
+/* Every stylesheet of the panel, in cascade order, on top of index.css. Imported once, by
+   src/app/painel/layout.tsx. What the shop also draws (the way to the panel, in its header) is in shell.css. */
+@import './panel.css';
+@import './panel-fields.css';
+@import './panel-save.css';
+@import './panel-orders.css';
+@import './panel-items.css';
+@import './panel-store.css';

@@ -1,0 +1,378 @@
+/* Kit page (Kit.dc.html, KitCelular.dc.html), on top of item-page.css. The scene and its approved animation
+   live in kit.css; here are only its size on this page and the kit-only parts. */
+.kt-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  isolation: isolate;
+  container-type: inline-size;
+}
+/* The home's window has a foot below its scene (kit.css); here the wood fills the whole frame. */
+.kwin.kt-stage {
+  padding-bottom: 0;
+}
+.kt-kitb {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kt-light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 620px;
+  height: 460px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 176, 112, 0.26), rgba(255, 176, 112, 0));
+  pointer-events: none;
+}
+.kt-fit {
+  position: relative;
+  --ks: 1;
+  width: calc(580px * var(--ks));
+  height: calc(360px * var(--ks));
+}
+/* As large as the frame lets it, up to --kt-max. Older browsers keep the fixed sizes. */
+@supports (scale: tan(atan2(1cqw, 1px))) {
+  .kt-stage .kt-fit {
+    --ks: min(var(--kt-max, 1), tan(atan2(100cqw - var(--kt-edges, 72px), 580px)));
+  }
+}
+.kt-fit .k-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 580px;
+  height: 360px;
+  transform: scale(var(--ks));
+  transform-origin: 0 0;
+}
+.kt-tag {
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--orange-tint);
+  color: var(--on-orange-tint);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.kt-prices {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.kt-was,
+.kt-now {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.kt-was > span,
+.kt-now > span:first-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.kt-was s {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-old);
+  margin-bottom: 4px;
+}
+.kt-now .pr {
+  line-height: 1;
+}
+.kt-erow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.kt-eco {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--save);
+  color: var(--on-save);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.kt-erow .stk {
+  font-size: 14px;
+}
+/* The kit has one section more than the item. */
+@media (min-width: 900px) {
+  .kt-layout > .it-rail {
+    grid-row: 1 / span 7;
+  }
+}
+.kt-pieces {
+  margin-top: 12px;
+}
+.kt-phead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.kt-phead .it-h2 {
+  margin: 0;
+}
+.kt-psum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.kt-psum svg {
+  color: var(--ink-3);
+}
+.kt-pgrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+/* The cards beside each other share the height of the heads, so their rows are on the same line. */
+.kt-piece {
+  display: grid;
+  grid-row: span 2;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 20px 18px 12px;
+}
+.kt-piece .at-head {
+  gap: 12px;
+  padding-right: 22px;
+}
+.kt-pslot {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+}
+.kt-pslot .in {
+  border-radius: 12px;
+}
+.kt-piece .at-name {
+  font-size: 16px;
+  color: var(--qp);
+}
+.kt-piece .at-ql {
+  font-size: 13px;
+}
+.kt-piece .at-rows {
+  margin-top: 12px;
+}
+.kt-piece .at-rows div {
+  padding: 9px 0;
+  gap: 10px;
+}
+.kt-piece .at-rows dt,
+.kt-piece .at-rows dd {
+  font-size: 14px;
+}
+.kt-piece .at-rows dd.q {
+  color: var(--qp);
+}
+.kt-pn {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--item-tag-1), var(--item-tag-2));
+  color: var(--item-tag);
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px rgba(242, 196, 90, 0.55);
+}
+.kt-pfoot {
+  text-wrap: balance;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.kt-how {
+  margin-top: 12px;
+}
+.kt-steps {
+  flex-direction: row;
+  gap: 18px;
+  padding: 22px;
+}
+.kt-steps::before {
+  content: '';
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 40px;
+  border-top: 2px dashed var(--line-strong);
+}
+.kt-steps li:not(:last-child)::before {
+  display: none;
+}
+.kt-steps li {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+.kt-steps li div {
+  padding-top: 0;
+}
+/* Beside the buy box, 3 cards need this much */
+@media (max-width: 1179px) {
+  .kt-pgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kt-piece .at-head {
+    padding-right: 30px;
+  }
+}
+@media (max-width: 1099px) {
+  .kt-fit {
+    --ks: 0.75;
+    --kt-max: 0.9;
+  }
+  .kt-kitb {
+    height: 400px;
+  }
+}
+@media (max-width: 899px) {
+  .kt-fit {
+    --ks: 0.85;
+    --kt-max: 1;
+  }
+  .kt-kitb {
+    height: 440px;
+  }
+  .kt-layout .kt-stage {
+    order: 2;
+  }
+  .kt-layout .kt-pieces {
+    order: 5;
+  }
+  .kt-layout .kt-how {
+    order: 6;
+  }
+  .kt-pgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .kt-piece .at-head {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 0;
+  }
+  .it-bt > .kt-beco {
+    color: var(--stock-ok);
+    white-space: nowrap;
+  }
+}
+/* 3 cards do not fit: one per line, as on the phone */
+@media (max-width: 767px) {
+  .kt-pgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kt-piece .at-head {
+    flex-direction: row;
+    align-items: center;
+    padding-right: 30px;
+  }
+}
+@media (max-width: 599px) {
+  .kt-stage {
+    border-radius: 24px;
+  }
+  .kt-stage .k-band,
+  .kt-stage .k-eo {
+    border-radius: 24px;
+  }
+  .kt-stage .k-band {
+    padding: 9px;
+  }
+  .kt-stage .k-ei {
+    inset: 9px;
+    border-radius: 15px;
+  }
+  .kt-stage .k-rv {
+    display: none;
+  }
+  .kt-kitb {
+    height: auto;
+    padding: 40px 14px 36px;
+  }
+  .kt-fit {
+    --ks: 0.42;
+    --kt-edges: 46px;
+  }
+  .kt-light {
+    width: 420px;
+    height: 320px;
+  }
+  .kt-fit .k-label {
+    font-size: 25px;
+  }
+  .kt-stage .k-done {
+    height: 50px;
+    padding: 0 22px 0 16px;
+    gap: 10px;
+    font-size: 24px;
+    line-height: 50px;
+  }
+  .kt-stage .k-done svg {
+    width: 24px;
+    height: 24px;
+  }
+  .kt-prices {
+    gap: 18px;
+  }
+  .kt-steps {
+    flex-direction: column;
+    gap: 22px;
+  }
+  .kt-steps::before {
+    display: none;
+  }
+  .kt-steps li:not(:last-child)::before {
+    display: block;
+  }
+  .kt-steps li {
+    flex-direction: row;
+    gap: 14px;
+  }
+  .kt-steps li div {
+    padding-top: 5px;
+  }
+}
+/* The narrowest phones */
+@media (max-width: 359px) {
+  .kt-erow {
+    flex-wrap: wrap;
+  }
+  .it-bar .btn-cta {
+    padding: 0 18px;
+  }
+}

@@ -1,0 +1,208 @@
+/* Item slot (islot), medal, price (pr), stock (stk), movement (mv) and card hover (bundle.css). */
+.card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--peach) !important;
+    box-shadow: var(--shadow-lift);
+  }
+}
+.islot {
+  display: inline-block;
+  flex: 0 0 auto;
+  position: relative;
+  padding: 3px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    160deg,
+    var(--slot-navy-1) 0%,
+    var(--slot-navy-2) 58%,
+    var(--slot-navy-3) 100%
+  );
+  box-shadow: var(--shadow-slot);
+}
+.islot .in {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--slot-well);
+}
+.islot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.islot.mg {
+  background: linear-gradient(160deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-4) 100%);
+  box-shadow:
+    0 0 0 1px rgba(184, 116, 24, 0.35),
+    0 10px 28px rgba(184, 116, 24, 0.28);
+}
+.islot.ms {
+  background: linear-gradient(
+    160deg,
+    var(--silver-1) 0%,
+    var(--silver-2) 50%,
+    var(--silver-3) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(143, 139, 170, 0.35),
+    0 8px 22px rgba(28, 26, 72, 0.16);
+}
+.islot.mb {
+  background: linear-gradient(
+    160deg,
+    var(--copper-1) 0%,
+    var(--copper-2) 50%,
+    var(--copper-3) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(145, 80, 42, 0.35),
+    0 8px 22px rgba(145, 80, 42, 0.2);
+}
+@media (hover: hover) {
+  .card:hover .islot img,
+  .trow:hover .islot img {
+    transform: scale(1.07);
+  }
+}
+.medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.medal.g {
+  color: var(--on-gold);
+  background: linear-gradient(160deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 4px 12px rgba(184, 116, 24, 0.35);
+}
+.pr {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.pr .cur {
+  font-size: 0.56em;
+  font-weight: 700;
+  margin-right: 3px;
+  letter-spacing: 0;
+}
+.pr .ct {
+  font-size: 0.56em;
+  vertical-align: 0.62em;
+  margin-left: 1px;
+  letter-spacing: 0;
+}
+.old {
+  font-size: 13px;
+  color: var(--ink-old);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+.stk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.stk i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.stk.ok {
+  color: var(--stock-ok);
+}
+.stk.ok i {
+  background: var(--stock-ok-dot);
+}
+.stk.low {
+  color: var(--stock-low);
+}
+.stk.low i {
+  background: var(--stock-low-dot);
+}
+.mv {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.35;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mv.up {
+  color: var(--move-up);
+  background: var(--move-up-bg);
+}
+.mv.dn {
+  color: var(--move-down);
+  background: var(--move-down-bg);
+}
+.mv.eq {
+  color: var(--move-same);
+  background: var(--move-same-bg);
+}
+.mv.nw {
+  color: var(--move-new);
+  background: var(--move-new-bg);
+}
+.ell {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.meta {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.star {
+  color: var(--star);
+}
+/* Slot sizes used on more than one page */
+.s-kit {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+}
+.s-kit .in {
+  border-radius: 15px;
+}
+.s-prev {
+  width: 384px;
+  height: 288px;
+  border-radius: 22px;
+}
+.s-prev .in {
+  position: relative;
+  border-radius: 19px;
+}
+.s-card {
+  width: 100px;
+  height: 100px;
+  border-radius: 22px;
+}
+.s-card .in {
+  border-radius: 19px;
+}

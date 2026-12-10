@@ -1,0 +1,134 @@
+/* The store's materials on the inner pages (docs/ARCHITECTURE.md, "Styles and theme"):
+   - mt-night: the sky of the home. One per page, where the money or the answer is: the checkout's
+     payment, the Pix amount.
+   - mt-tray: the parchment of the item cards. An item always rests on it.
+   - sk-*: the shot of the store's mark over a small sky (src/lib/ui/SkyShot.tsx).
+   Both materials look the same in the two themes and bring their own text colours. */
+.mt-night {
+  --ink: var(--night-text);
+  --ink-2: var(--night-text-2);
+  --ink-3: var(--night-text-2);
+  --violet: var(--night-text-2);
+  --focus: #c9bcff;
+  position: relative;
+  color: var(--night-text);
+  /* the stars stay in the first 16px, above every word */
+  background:
+    radial-gradient(1.5px 1.5px at 8% 9px, rgba(255, 255, 255, 0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 19% 14px, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 34% 7px, rgba(255, 255, 255, 0.8) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 47% 13px, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 58% 6px, rgba(255, 255, 255, 0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 71% 12px, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 93% 9px, rgba(255, 255, 255, 0.9) 50%, transparent 52%),
+    radial-gradient(120% 90% at 88% 130%, rgba(196, 106, 115, 0.55) 0%, rgba(106, 63, 134, 0) 70%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 52%, var(--sky-3) 100%);
+}
+.mt-tray {
+  --qd: var(--qp);
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(74px 74px at 48px 50%, var(--qg) 0%, transparent 100%),
+    linear-gradient(180deg, var(--item-tile-1) 0%, var(--item-tile-2) 100%);
+  box-shadow: inset 0 0 0 1px rgba(138, 88, 34, 0.24);
+}
+.mt-tray::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.2px dashed var(--item-tile-stitch);
+  border-radius: 11px;
+  pointer-events: none;
+}
+.mt-tray .fl-iby {
+  color: var(--parch-ink-2);
+}
+
+.sk-dash {
+  fill: none;
+  stroke: #ffd08a;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 10;
+}
+.sk-ball {
+  fill: var(--orange);
+  filter: drop-shadow(0 0 7px rgba(255, 176, 112, 0.95));
+}
+.sk-ring {
+  fill: none;
+  stroke: var(--peach);
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.sk-hill {
+  fill: var(--sky-hill);
+}
+.sk-ground {
+  fill: var(--surface-card);
+}
+.sk-miss {
+  position: relative;
+  isolation: isolate;
+  height: 300px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--sky-1) 0%,
+    var(--sky-2) 30%,
+    var(--sky-3) 52%,
+    var(--sky-4) 70%,
+    var(--sky-5) 84%,
+    var(--sky-6) 100%
+  );
+}
+.sk-miss svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sk-miss .it-star {
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: twinkle 4.2s infinite;
+  animation-timing-function: var(--ease-12);
+}
+
+/* the page of a wrong address or an error (StatusMessage.tsx) */
+.st-wrap {
+  padding-top: 40px;
+}
+.st-card {
+  max-width: 1040px;
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: center;
+}
+.st-msg {
+  padding: 8px 32px 52px;
+}
+.st-msg .fl-lead {
+  text-wrap: balance;
+}
+.st-act {
+  margin-top: 26px;
+}
+@media (max-width: 599px) {
+  .st-wrap {
+    padding-top: 16px;
+  }
+  .sk-miss {
+    height: 220px;
+  }
+  .st-msg {
+    padding: 10px 18px 32px;
+  }
+  .st-act .btn {
+    width: 100%;
+  }
+}

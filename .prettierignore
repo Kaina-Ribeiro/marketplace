@@ -1,0 +1,6 @@
+.next/
+pnpm-lock.yaml
+src/db/migrations/
+.github/
+src/styles/tokens.css
+.claude/

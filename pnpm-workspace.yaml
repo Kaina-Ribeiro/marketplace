@@ -1,0 +1,10 @@
+# pnpm settings for this single-package repo (no `packages:` list).
+
+# Supply chain: never install a version published less than one day (1440 minutes) ago.
+minimumReleaseAge: 1440
+
+# Dependency build scripts are denied unless a package fails without its own.
+allowBuilds:
+  # esbuild (used by tsx and drizzle-kit) ships its binary in an optional platform package;
+  # its postinstall only re-checks that binary, so it works without running it.
+  esbuild: false

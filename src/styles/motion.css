@@ -1,0 +1,201 @@
+/* Shared keyframes and the entrance and spotlight effects of the home (bundle.css). */
+:root {
+  /* `ease-in-out` in 12 steps, for what moves so little that nobody sees them: between two steps the screen
+     rests, and a still page costs almost nothing. */
+  --ease-12: linear(
+    0 0% 8.33%,
+    0.013 8.33% 16.67%,
+    0.052 16.67% 25%,
+    0.13 25% 33.33%,
+    0.235 33.33% 41.67%,
+    0.361 41.67% 50%,
+    0.5 50% 58.33%,
+    0.639 58.33% 66.67%,
+    0.765 66.67% 75%,
+    0.87 75% 83.33%,
+    0.948 83.33% 91.67%,
+    0.987 91.67% 100%
+  );
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+@keyframes fly {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes land {
+  0%,
+  84% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The ring around a dot is a disc that grows behind it: a growing shadow would be drawn again on every frame. */
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes sheen {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes railfill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.rise1 {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise2 {
+  animation: rise 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise3 {
+  animation: rise 0.7s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise4 {
+  animation: rise 0.7s 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.s-spot {
+  position: relative;
+  isolation: isolate;
+}
+.s-spot > * {
+  position: relative;
+  z-index: 1;
+}
+.s-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 138, 61, 0.16),
+    rgba(255, 138, 61, 0) 62%
+  );
+}
+.s-spot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 138, 61, 0.95),
+    rgba(255, 138, 61, 0) 62%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.s-spot-w::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+.s-spot-w::after {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+@media (hover: hover) {
+  .s-spot:hover::before,
+  .s-spot:hover::after {
+    opacity: 1;
+  }
+}
+.s-bw {
+  display: inline-block;
+  animation: s-blur 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes s-blur {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

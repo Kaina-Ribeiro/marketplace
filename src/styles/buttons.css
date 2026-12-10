@@ -1,0 +1,157 @@
+/* Buttons, chips, links and the section title (bundle.css). */
+/* What is drawn under 44 px answers a finger in 44: the room around it is free. */
+:is(.chip, .ct-chip, .ct-qb, .vchip, .co-qty button) {
+  position: relative;
+}
+:is(.chip, .ct-chip, .ct-qb, .vchip, .co-qty button)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--on-orange);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+}
+.btn-cta.btn-lg {
+  height: 52px;
+  padding: 0 26px;
+  font-size: 17px;
+}
+.btn-cta.btn-xl {
+  height: 54px;
+  padding: 0 30px;
+  font-size: 17px;
+}
+.btn-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-night);
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-theme {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--night-line);
+  background: var(--night-glass-soft);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.chip {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--night-glass);
+  border: 1px solid var(--night-line);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sec-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.sec-lead {
+  margin: 6px 0 0;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+.btn {
+  text-wrap: balance;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease,
+    box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+@media (hover: hover) {
+  .btn-line:hover {
+    border-color: var(--line-hover);
+    background: var(--surface-button-hover);
+  }
+}
+.btn-cta:active {
+  box-shadow: 0 3px 10px rgba(255, 138, 61, 0.35);
+}
+.btn-cta {
+  box-shadow: var(--shadow-cta);
+}
+@media (hover: hover) {
+  .btn-cta:hover {
+    background: var(--orange-hover) !important;
+    box-shadow: var(--shadow-cta-hover);
+  }
+}
+.lnk {
+  text-decoration: none;
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .lnk:hover {
+    text-decoration: underline;
+  }
+}
+.chip {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+@media (hover: hover) {
+  .chip:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+  }
+}
+.faq-q {
+  transition: background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .faq-q:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}

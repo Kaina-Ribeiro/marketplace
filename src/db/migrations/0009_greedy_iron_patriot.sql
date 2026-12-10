@@ -1,0 +1,2 @@
+ALTER TABLE "settings" ADD COLUMN "delivery_minutes" integer DEFAULT 30 NOT NULL;--> statement-breakpoint
+ALTER TABLE "settings" ADD CONSTRAINT "settings_delivery_minutes_within_a_day" CHECK (delivery_minutes BETWEEN 1 AND 1440);

@@ -1,0 +1,403 @@
+/* The legal pages (lg-*, Termos, Reembolso and Privacidade.dc.html). The phone artboards are the same
+   pages in a phone-wide container, so their rules are the media queries below. */
+.lg-main {
+  padding-bottom: 96px;
+}
+/* catalog.css makes this name bold, as its own artboard does */
+.lg-main .it-crumb > span {
+  font-weight: 400;
+}
+.lg-head {
+  padding-top: 2px;
+}
+.lg-ver {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+/* the three pages */
+.lg-tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 22px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-strip);
+}
+.lg-tabs a {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+@media (hover: hover) {
+  .lg-tabs a:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}
+.lg-tabs a[aria-current='page'] {
+  background: var(--violet);
+  color: var(--ink-inverse);
+}
+[data-theme='dark'] .lg-tabs a[aria-current='page'] {
+  color: #1b1b4d;
+}
+.lg-tabs a:focus-visible,
+.lg-toc a:focus-visible,
+.lg-tocm a:focus-visible,
+.lg-tocm summary:focus-visible,
+.lg-doc a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+/* inside: the card that opens cuts what is out of it */
+.lg-tocm summary:focus-visible {
+  outline-offset: -3px;
+  border-radius: 999px;
+}
+.lg-tocm[open] summary:focus-visible {
+  border-radius: 20px 20px 0 0;
+}
+.lg-note {
+  max-width: 760px;
+  margin-top: 20px;
+}
+.lg-grid {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 24px;
+}
+/* the index on the side */
+.lg-toc {
+  position: sticky;
+  top: 24px;
+  padding: 20px 12px 14px;
+}
+.lg-toc h2 {
+  margin: 0 12px 10px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.lg-toc ol,
+.lg-tocm ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lg-toc a,
+.lg-tocm a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.lg-toc a span,
+.lg-tocm a span {
+  flex: 0 0 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+@media (hover: hover) {
+  .lg-toc a:hover,
+  .lg-tocm a:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}
+.lg-toc a[aria-current='true'] {
+  background: var(--violet-tint);
+  color: var(--violet);
+  font-weight: 800;
+}
+.lg-toc a[aria-current='true'] span {
+  color: var(--violet);
+}
+/* the index that opens */
+.lg-tocm {
+  display: none;
+  padding: 0;
+  overflow: hidden;
+}
+.lg-tocm summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 18px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.lg-tocm summary::-webkit-details-marker {
+  display: none;
+}
+.lg-tocm summary svg {
+  flex: 0 0 auto;
+  color: var(--violet);
+}
+.lg-tocm summary small {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.lg-tocm summary i {
+  display: inline-flex;
+  color: var(--ink-3);
+  transition: transform 0.15s ease;
+}
+.lg-tocm[open] summary i {
+  transform: rotate(90deg);
+}
+.lg-tocm ol {
+  padding: 4px 8px 12px;
+  border-top: 1px solid var(--line-soft);
+}
+/* the text */
+.lg-doc {
+  padding: 8px 48px 36px;
+  min-width: 0;
+}
+/* the dusk line of the order summaries */
+.lg-doc::before {
+  content: '';
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--sky-4), var(--sky-6), var(--sky-7));
+}
+.lg-sec {
+  /* the text starts under the title, not under its number */
+  --lg-indent: 46px;
+  padding: 28px 0 30px;
+}
+.lg-sec + .lg-sec {
+  border-top: 1px solid var(--line-soft);
+}
+.lg-sec h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  outline: none;
+  /* the section's padding and 20px of air */
+  scroll-margin-top: 48px;
+}
+.lg-n {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--violet-tint);
+  color: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.lg-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  margin: 12px 0 0 var(--lg-indent);
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.lg-sec > p {
+  margin: 10px 0 0 var(--lg-indent);
+  max-width: 66ch;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.lg-doc a,
+.lg-note a {
+  color: var(--violet);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .lg-doc a:hover,
+  .lg-note a:hover {
+    color: var(--violet-deep);
+  }
+}
+/* What the final texts may have and no artboard draws [proposal]: lists, smaller headings, notes and
+   lines inside a section, text before the first heading, a text without headings, a very long word and
+   an index taller than the window. */
+.lg-toc {
+  max-height: calc(100vh - 48px);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.lg-grid.is-plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lg-doc,
+.lg-note,
+.lg-toc,
+.lg-tocm {
+  overflow-wrap: anywhere;
+}
+.lg-sec > ul,
+.lg-sec > ol {
+  margin: 10px 0 0 var(--lg-indent);
+  padding-left: 24px;
+  max-width: 66ch;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.lg-sec li + li {
+  margin-top: 4px;
+}
+.lg-sec li p,
+.lg-sec .it-aviso p,
+.lg-note p {
+  margin: 0;
+}
+.lg-sec h3 {
+  margin: 20px 0 0 var(--lg-indent);
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.lg-sec p strong,
+.lg-sec li strong {
+  color: var(--ink);
+}
+.lg-sec > .it-aviso {
+  margin: 14px 0 0 var(--lg-indent);
+  max-width: 66ch;
+}
+.lg-sec hr {
+  margin: 20px 0 0 var(--lg-indent);
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+div.lg-sec {
+  --lg-indent: 0px;
+}
+div.lg-sec > :first-child {
+  margin-top: 0;
+}
+@media (max-width: 1099px) {
+  .lg-grid {
+    grid-template-columns: 244px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .lg-doc {
+    padding: 6px 32px 28px;
+  }
+}
+@media (max-width: 899px) {
+  .lg-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .lg-toc {
+    display: none;
+  }
+  .lg-tocm {
+    display: block;
+  }
+}
+@media (max-width: 599px) {
+  .lg-main {
+    padding-bottom: 64px;
+  }
+  .lg-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 16px;
+  }
+  .lg-tabs a {
+    height: auto;
+    min-height: 48px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+  }
+  .lg-note {
+    margin-top: 16px;
+  }
+  .lg-doc {
+    padding: 2px 18px 20px;
+  }
+  .lg-sec {
+    --lg-indent: 0px;
+    padding: 22px 0 24px;
+  }
+  .lg-sec h2 {
+    font-size: 19px;
+    align-items: flex-start;
+    scroll-margin-top: 42px;
+  }
+  .lg-n {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    margin-top: -2px;
+  }
+  .lg-sec > p,
+  .lg-sec > ul,
+  .lg-sec > ol {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}

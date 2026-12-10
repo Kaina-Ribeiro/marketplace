@@ -1,0 +1,65 @@
+/* What the purchase screens share with every page (audit 2026-12-09, C01): the frame of a page (fl-main,
+   fl-band, fl-h1, fl-lead) and the white card (fl-card), which the 404 and error pages (StatusMessage), the
+   legal texts and the panel draw too. The rest of each screen comes with its route: login.css, checkout.css,
+   orders.css, reviews.css and legal.css (docs/ARCHITECTURE.md, "Styles and theme"). */
+.fl-main {
+  position: relative;
+  padding-bottom: 88px;
+}
+.fl-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 520px;
+  /* a page shorter than this must not cover the footer */
+  max-height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--sky-ground) 0%,
+    var(--sky-ground-2) 48%,
+    var(--surface-page) 100%
+  );
+  pointer-events: none;
+}
+.fl-main > .it-wrap {
+  position: relative;
+}
+.fl-h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.fl-lead {
+  margin: 8px 0 0;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+@media (max-width: 1099px) {
+  .fl-h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 599px) {
+  .fl-main {
+    padding-bottom: 56px;
+  }
+  .fl-h1 {
+    font-size: 29px;
+  }
+  .fl-lead {
+    font-size: 16px;
+  }
+}
+.fl-card {
+  /* over the shadow of the card before it */
+  position: relative;
+  border-radius: var(--radius-tile);
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-strip);
+}

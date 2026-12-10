@@ -1,0 +1,22 @@
+/* The stylesheets of every page, in cascade order. Imported once, by src/app/layout.tsx. A screen that only
+   some routes draw comes with its route, on top of these (audit 2026-12-09, C01): login.css, checkout.css,
+   orders.css, reviews.css and legal.css, each imported by the page.tsx that needs it, in that order; the panel
+   brings them and its own (panel-index.css) from src/app/painel/layout.tsx. So who opens the home does not
+   download the order's chat. None of them may change what materials.css or shell.css give an element.
+   Class names are the prototype's (the design system components and the
+   artboards), so a rule can be found in the artboard by its name. */
+@import './tokens.css';
+@import './base.css';
+@import './motion.css';
+@import './buttons.css';
+@import './item.css';
+@import './ranking.css';
+@import './kit.css';
+@import './showcase.css';
+@import './home.css';
+@import './item-page.css';
+@import './kit-page.css';
+@import './catalog.css';
+@import './flow.css';
+@import './materials.css';
+@import './shell.css';

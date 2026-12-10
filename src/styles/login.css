@@ -1,0 +1,620 @@
+/* The purchase screens' shared parts (classes fl-*: the steps, the item being bought) and the login page
+   (en-*), copied from
+   Entrar.dc.html; EntrarCelular.dc.html is the same page in a phone-wide container, so its rules are
+   the media queries below. The form fields (co-*) are the checkout's, from Checkout.dc.html: the
+   demo login uses them first. The frame of the page (fl-main, fl-h1, fl-lead) is in flow.css. Imported by
+   the routes that draw it, not by index.css (audit 2026-12-09, C01). */
+/* the purchase steps */
+.fl-steps {
+  padding: 28px 0 26px;
+}
+.fl-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.fl-steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding-right: 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.fl-steps li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  min-width: 12px;
+  border-top: 2px dashed var(--line-strong);
+}
+.fl-steps li.is-done:not(:last-child)::after {
+  border-top-style: solid;
+  border-color: var(--stock-ok-dot);
+}
+.fl-sn {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--surface-card);
+  color: var(--ink-3);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+.fl-st {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fl-steps li.is-done {
+  color: var(--ink-2);
+}
+.fl-steps li.is-done .fl-sn {
+  background: var(--stock-ok-dot);
+  color: #ffffff;
+  box-shadow: none;
+}
+.fl-steps li.is-now {
+  color: var(--ink);
+}
+.fl-steps li.is-now .fl-sn {
+  background: var(--violet);
+  color: var(--ink-inverse);
+  box-shadow: 0 0 0 4px var(--violet-tint);
+}
+[data-theme='dark'] .fl-steps li.is-now .fl-sn {
+  color: #1b1b4d;
+}
+.fl-steps-m {
+  display: none;
+}
+/* the item being bought */
+.fl-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.fl-slot {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+}
+.fl-slot .in {
+  border-radius: 13px;
+}
+.fl-itx {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fl-iname {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--qd);
+  text-wrap: balance;
+}
+.fl-imeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.fl-q,
+.fl-lv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.fl-q {
+  background: var(--item-label);
+  color: var(--parch-ink);
+  box-shadow: inset 0 0 0 1px rgba(122, 74, 20, 0.22);
+}
+.fl-q i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--qr);
+}
+.fl-lv {
+  border-radius: var(--radius-tag);
+  color: var(--item-tag);
+  background: linear-gradient(180deg, var(--item-tag-1), var(--item-tag-2));
+  box-shadow: inset 0 0 0 1px rgba(242, 196, 90, 0.55);
+}
+.fl-iby {
+  text-wrap: balance;
+  margin: 0;
+  text-wrap: balance;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.en-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  max-width: 1040px;
+  margin: 4px auto 0;
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-panel);
+}
+/* the sky half: the sky of the home, the same in both themes */
+.en-sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 40px 40px 36px;
+  color: var(--night-text);
+  background:
+    radial-gradient(
+      80% 55% at 50% 116%,
+      rgba(255, 200, 130, 0.95) 0%,
+      rgba(255, 150, 90, 0.42) 46%,
+      rgba(255, 150, 90, 0) 76%
+    ),
+    linear-gradient(
+      180deg,
+      var(--sky-1) 0%,
+      var(--sky-2) 30%,
+      var(--sky-3) 56%,
+      var(--sky-4) 76%,
+      var(--sky-5) 92%,
+      var(--sky-6) 100%
+    );
+}
+.en-sky .it-star,
+.mc-sky .it-star {
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: twinkle 4.2s infinite;
+  animation-timing-function: var(--ease-12);
+}
+/* the star that falls on "Você está comprando" */
+.en-sky:has(.en-kick) .it-star:nth-child(4) {
+  display: none;
+}
+.en-kick {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--night-text-2);
+}
+.en-glass {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 18px 16px;
+  border-radius: var(--radius-card-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hero-card);
+}
+/* the card stays light in both themes: it lies on the sky */
+[data-theme='dark'] .en-glass {
+  background: #ffffff;
+  --surface-card: #ffffff;
+  --ink: #17163a;
+  --ink-2: #4d4a6b;
+  --ink-3: #605c7d;
+  --line-soft: #eeebf5;
+  --quality-common-text: #6b6356;
+  --quality-rare-text: #2457c5;
+  --quality-excellent-text: #7a2fc0;
+  --quality-epic-text: #b85a0e;
+}
+.en-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+.en-price > span:first-child {
+  font-size: 14.5px;
+  color: var(--ink-3);
+}
+.en-price .pr {
+  font-size: 30px;
+}
+.en-trust {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.en-trust li {
+  text-wrap: balance;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 11px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 11, 38, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: #dedaf4;
+}
+.en-trust li svg {
+  color: #ffd08a;
+}
+.en-trust strong {
+  display: block;
+  font-size: 16px;
+  color: var(--white);
+}
+/* nothing being bought: the shot of the mark fills the sky [proposal] */
+.en-shot {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+}
+/* the login half */
+.en-form {
+  display: flex;
+  flex-direction: column;
+  padding: 48px 48px 40px;
+}
+.en-h1 {
+  font-size: 34px;
+}
+.en-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+.en-dc,
+.en-gg {
+  width: 100%;
+  height: 56px;
+  justify-content: center;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.en-dc {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: #5865f2;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(88, 101, 242, 0.3);
+}
+@media (hover: hover) {
+  .en-dc:hover {
+    background: #4752c4;
+  }
+}
+.en-gg {
+  padding: 0 18px;
+}
+@media (hover: hover) {
+  .en-gg:hover {
+    border-color: var(--line-hover);
+    background: var(--surface-button-hover);
+  }
+}
+.en-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.en-or::before,
+.en-or::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.en-safe {
+  text-wrap: balance;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--violet-tint);
+}
+.en-safe-i {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-card);
+  color: var(--violet);
+}
+.en-safe div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.en-safe strong {
+  font-size: 16.5px;
+  color: var(--ink);
+}
+.en-safe div span {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.en-why {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+/* four equal parts are narrower than the first name */
+@media (min-width: 1100px) and (max-width: 1239px) {
+  .fl-steps ol {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+@media (max-width: 1099px) {
+  .fl-steps .fl-st {
+    display: none;
+  }
+  .fl-steps li.is-now .fl-st {
+    display: block;
+    overflow: visible;
+  }
+  .fl-steps ol {
+    display: flex;
+  }
+  .fl-steps li {
+    flex: 1 1 0;
+  }
+  .fl-steps li.is-now {
+    flex: 1.6 0 auto;
+  }
+  .fl-steps li:last-child {
+    flex: 0 0 auto;
+    padding-right: 0;
+  }
+  .fl-steps li {
+    font-size: 13.5px;
+  }
+  .en-sky {
+    padding: 32px 28px;
+  }
+  .en-form {
+    padding: 40px 36px 34px;
+  }
+  .en-trust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .en-trust li {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .en-trust strong {
+    display: inline;
+    font-size: 15px;
+  }
+}
+@media (max-width: 899px) {
+  .en-box {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+  }
+  .en-sky {
+    order: 2;
+  }
+  .en-shot {
+    display: none;
+  }
+  .en-trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .en-trust li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .en-trust strong {
+    display: block;
+    font-size: 16px;
+  }
+}
+@media (max-width: 599px) {
+  .fl-steps {
+    padding: 16px 0 14px;
+  }
+  .fl-steps ol {
+    display: none;
+  }
+  .fl-steps-m {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+  }
+  .fl-steps-m span {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--violet);
+  }
+  .fl-steps-m strong {
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .fl-steps-m::after {
+    content: '';
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--violet) 0 var(--fl-p), var(--line) var(--fl-p) 100%);
+  }
+  .fl-slot {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+  }
+  .fl-slot .in {
+    border-radius: 11px;
+  }
+  .en-box {
+    margin-top: 0;
+    border-radius: var(--radius-card-lg);
+  }
+  .en-form {
+    padding: 26px 20px 24px;
+  }
+  .en-h1 {
+    font-size: 27px;
+  }
+  .en-btns {
+    margin-top: 22px;
+  }
+  .en-safe {
+    margin-top: 22px;
+    padding: 14px;
+  }
+  .en-safe-i {
+    width: 42px;
+    height: 42px;
+  }
+  .en-sky {
+    padding: 24px 18px 20px;
+    gap: 14px;
+  }
+  .en-glass {
+    padding: 14px;
+  }
+  .en-glass .mt-tray {
+    margin: -6px;
+  }
+  .en-trust {
+    gap: 6px;
+  }
+  .en-trust li {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .en-trust strong {
+    font-size: 14.5px;
+  }
+}
+/* form fields and alert (Checkout.dc.html); en-demo lays the demo login out [proposal] */
+.en-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+.en-demo .btn {
+  width: 100%;
+  height: 56px;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 17px;
+}
+.en-form > .co-alert {
+  margin-top: 20px;
+}
+/* nothing being bought: no steps above the box [proposal] */
+.en-plain {
+  padding-top: 40px;
+}
+@media (max-width: 599px) {
+  .en-plain {
+    padding-top: 16px;
+  }
+}
+.co-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.co-field label {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.co-in {
+  width: 100%;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line-field);
+  border-radius: 14px;
+  background: var(--surface-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.co-in::placeholder {
+  color: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+/* With an error the page goes to the field: its label stays in sight. */
+.co-in {
+  scroll-margin-top: 96px;
+}
+@media (hover: hover) {
+  .co-in:hover {
+    border-color: var(--ink-3);
+  }
+}
+.co-in:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px var(--violet-tint);
+}
+.co-alert {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--move-down-bg);
+  color: var(--move-down);
+  font-size: 15.5px;
+  font-weight: 800;
+}

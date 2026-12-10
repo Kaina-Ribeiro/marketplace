@@ -1,0 +1,59 @@
+{
+  "name": "marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/copy-standalone-assets.mjs",
+    "start": "node --env-file-if-exists=.env .next/standalone/server.js",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "e2e": "playwright test",
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test",
+    "db:up": "docker compose up -d --wait && pnpm storage:setup",
+    "db:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=.env --conditions=react-server scripts/migrate.ts",
+    "seed": "tsx --env-file-if-exists=.env --conditions=react-server scripts/seed.ts",
+    "storage:setup": "tsx --env-file-if-exists=.env --conditions=react-server scripts/storage-setup.ts",
+    "tokens": "tsx scripts/build-tokens.ts",
+    "demo:art": "tsx scripts/demo-art.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1181.0",
+    "better-auth": "1.7.29",
+    "drizzle-orm": "0.45.4",
+    "marked": "18.4.0",
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

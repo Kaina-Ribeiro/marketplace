@@ -1,0 +1,713 @@
+/* The checkout (co-*, Checkout.dc.html) and the order on the Pix page (px-*, Pix.dc.html), with the
+   order summary both show (fl-*). The phone artboards are the same pages in a phone-wide container, so
+   their rules are the media queries below. Not here yet: the QR Code, the code to copy and "Pix
+   aprovado", which come with the charge (task 3.4). The form fields and steps are in login.css, the white
+   card (fl-card) in flow.css. Imported by the routes that draw it, not by index.css (audit 2026-12-09, C01). */
+.fl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  column-gap: 32px;
+  row-gap: 20px;
+  align-items: start;
+  margin-top: 26px;
+}
+.fl-grid > * {
+  min-width: 0;
+}
+.fl-side {
+  position: sticky;
+  top: 24px;
+}
+.fl-sum .mt-tray {
+  margin: 0 -12px;
+}
+.fl-sum {
+  position: relative;
+  padding: 22px 24px 20px;
+  border-radius: var(--radius-card-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-strip);
+}
+.fl-sum::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--sky-4), var(--sky-6), var(--sky-7));
+}
+.fl-sh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.fl-sh span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.fl-rows {
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fl-rows > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.fl-rows dt {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.fl-rows dd {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+}
+.fl-rows dd small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.fl-rows .fl-total {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--line-strong);
+}
+.fl-rows .fl-total dt {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.fl-min {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.fl-sure {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+/* the form */
+.co-form {
+  padding: 8px 32px 30px;
+}
+.co-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 0 26px;
+}
+.co-sec + .co-sec {
+  border-top: 1px solid var(--line-soft);
+}
+.co-h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.co-help {
+  margin: -8px 0 2px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.co-in[aria-invalid='true'] {
+  border-color: var(--move-down);
+  box-shadow: 0 0 0 4px var(--move-down-bg);
+}
+.co-in.is-ok {
+  border-color: var(--stock-ok-dot);
+}
+.co-err,
+.co-ok {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.co-err {
+  color: var(--move-down);
+}
+.co-ok {
+  color: var(--stock-ok);
+}
+.co-err[hidden],
+.co-ok[hidden],
+.co-alert[hidden] {
+  display: none;
+}
+.co-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass);
+  border: 1px solid var(--line);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.co-note svg {
+  color: var(--violet);
+  margin-top: 1px;
+}
+.co-check {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--line);
+  background: var(--surface-card);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .co-check:hover {
+    border-color: var(--line-hover);
+    background: var(--surface-hover);
+  }
+}
+.co-check input {
+  position: absolute;
+  opacity: 0;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  left: 18px;
+  top: 16px;
+  cursor: pointer;
+}
+/* only drawn: the click is for the checkbox, which the growing mark would otherwise cover */
+.co-box {
+  pointer-events: none;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--line-field);
+  background: var(--surface-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.co-box svg {
+  width: 17px;
+  height: 17px;
+  transform: scale(0.4);
+  transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.co-check:has(input:checked) .co-box svg {
+  transform: none;
+}
+.co-check:has(input:checked) {
+  border-color: var(--violet);
+  background: var(--violet-tint);
+}
+.co-check:has(input:checked) .co-box {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--ink-inverse);
+}
+[data-theme='dark'] .co-check:has(input:checked) .co-box {
+  color: #1b1b4d;
+}
+.co-check:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.co-check.is-err {
+  border-color: var(--move-down);
+  background: var(--move-down-bg);
+}
+.co-check.is-err .co-box {
+  border-color: var(--move-down);
+}
+.co-ct {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 1px;
+}
+.co-ct strong {
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.co-ct > span {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.co-lnk {
+  color: var(--violet);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .co-lnk:hover {
+    color: var(--violet-deep);
+  }
+}
+.co-check + .co-err {
+  margin-top: -6px;
+}
+/* the payment closes the card in the night of the header (mt-night) */
+.co-form {
+  padding-bottom: 0;
+}
+.co-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 -32px;
+  padding: 26px 32px 24px;
+  border-radius: 0 0 calc(var(--radius-tile) - 1px) calc(var(--radius-tile) - 1px);
+}
+.co-payrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.co-tot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.co-tot > span:first-child {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--violet);
+}
+.co-go {
+  flex: 0 0 auto;
+  min-width: 260px;
+  font-size: 18px;
+}
+.co-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.co-qty {
+  height: 44px;
+}
+.co-qty button {
+  width: 40px;
+  height: 40px;
+}
+.co-stk {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--stock-low);
+}
+.fl-rows dt small.co-stk {
+  color: var(--stock-low);
+}
+/* the order waiting for the Pix, and past its time */
+.px-main {
+  min-width: 0;
+}
+.px-card {
+  padding: 0 32px 28px;
+}
+/* the amount is the page: it lies on the night of the header (mt-night) */
+.px-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 -32px;
+  padding: 30px 32px 32px;
+  border-radius: calc(var(--radius-tile) - 1px) calc(var(--radius-tile) - 1px) 0 0;
+}
+/* The dot that pulses, here and in the chips of the orders (orders.css): a disc of 9 px grows 6 px to each side. */
+:is(.px-status, .pd-chip) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.px-status i, .pd-chip.is-live i, .pd-chip.is-wait i) {
+  position: relative;
+}
+:is(.px-status i, .pd-chip.is-live i, .pd-chip.is-wait i)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(240, 148, 63);
+  opacity: 0.55;
+  animation: px-pulse 1.6s infinite;
+  animation-timing-function: var(--ease-12);
+}
+.pd-chip.is-live i::before {
+  background: rgb(91, 68, 156);
+  opacity: 0.45;
+  animation-duration: 1.8s;
+}
+@keyframes px-pulse {
+  50% {
+    opacity: 0;
+    transform: scale(2.334);
+  }
+}
+.px-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding: 0 13px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255, 208, 138, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 208, 138, 0.34);
+  color: #ffd9a6;
+  font-size: 14px;
+  font-weight: 800;
+}
+.px-status i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--stock-low-dot);
+}
+.px-h1 {
+  font-size: 36px;
+}
+.px-amt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.px-amt > span:first-child {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--violet);
+}
+.px-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 24px;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+.px-timer > svg {
+  flex: 0 0 auto;
+  color: var(--violet);
+}
+.px-timer > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.px-timer strong {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.px-done {
+  padding: 0;
+  overflow: hidden;
+}
+.px-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+}
+.px-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 66px 40px 36px;
+}
+.px-msg .fl-lead {
+  max-width: 560px;
+}
+.px-msg .fl-lead strong {
+  color: var(--ink);
+}
+.px-go {
+  margin-top: 26px;
+  min-width: 240px;
+}
+.px-late .px-msg {
+  padding-top: 40px;
+}
+.px-old {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 18px;
+  background: var(--surface-sunken);
+  color: var(--ink-3);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.px-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.px-acts .px-go {
+  margin-top: 0;
+}
+.px-back {
+  height: 52px;
+  padding: 0 22px 0 16px;
+}
+@media (hover: hover) {
+  .px-back:hover {
+    border-color: var(--line-hover);
+    background: var(--surface-button-hover);
+  }
+}
+.px-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--violet-tint);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.fl-sh span {
+  white-space: nowrap;
+}
+/* the sizes the artboards write on each price */
+.co-pr {
+  font-size: 32px;
+}
+.fl-pr {
+  font-size: 30px;
+}
+.px-pr {
+  font-size: 40px;
+}
+/* a long nick never pushes its label out */
+.px-nick {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* the icon of a line keeps its size when the text wraps */
+.co-note svg,
+.co-err svg,
+.co-ok svg,
+.co-alert svg,
+.co-next svg {
+  flex: 0 0 auto;
+}
+/* sending, and nothing to buy: no artboard draws them [proposal] */
+.co-go[aria-disabled='true'] {
+  gap: 12px;
+  cursor: progress;
+  background: var(--peach) !important;
+  box-shadow: none;
+}
+.co-go[aria-disabled='true']::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2.5px solid rgba(36, 18, 10, 0.28);
+  border-top-color: var(--on-orange);
+  animation: co-spin 0.8s linear infinite;
+}
+@keyframes co-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.co-go.it-off {
+  margin: 0;
+  width: auto;
+  background: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 1099px) {
+  .fl-grid {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    column-gap: 24px;
+  }
+  .co-form {
+    padding: 4px 26px 0;
+  }
+  .co-pay {
+    margin: 0 -26px;
+    padding: 24px 26px 22px;
+  }
+  .co-go {
+    min-width: 220px;
+  }
+  .px-card {
+    padding: 0 26px 24px;
+  }
+  .px-top {
+    margin: 0 -26px;
+    padding: 26px 26px 28px;
+  }
+  .px-done {
+    padding: 0;
+  }
+}
+@media (max-width: 899px) {
+  .fl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-side {
+    position: static;
+  }
+  .co-side {
+    order: -1;
+  }
+}
+@media (max-width: 599px) {
+  .fl-grid {
+    margin-top: 18px;
+    row-gap: 16px;
+  }
+  .fl-sum {
+    padding: 20px 18px 18px;
+  }
+  .fl-sum .mt-tray {
+    margin: 0 -8px;
+  }
+  .co-side .fl-sure {
+    display: none;
+  }
+  .co-form {
+    padding: 2px 18px 0;
+  }
+  .co-pay {
+    margin: 0 -18px;
+    padding: 20px 18px;
+  }
+  .co-sec {
+    padding: 20px 0 22px;
+    gap: 12px;
+  }
+  .co-h2 {
+    font-size: 20px;
+  }
+  .co-help {
+    font-size: 15px;
+  }
+  .co-check {
+    padding: 14px;
+    gap: 12px;
+  }
+  .co-check input {
+    left: 14px;
+    top: 14px;
+  }
+  .co-ct strong {
+    font-size: 16px;
+  }
+  .co-payrow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .co-tot {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .co-go,
+  .co-go.it-off {
+    min-width: 0;
+    width: 100%;
+  }
+  .px-card {
+    padding: 0 18px 20px;
+  }
+  .px-done {
+    padding: 0;
+  }
+  .px-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 -18px;
+    padding: 20px 18px 22px;
+  }
+  .px-h1 {
+    font-size: 29px;
+  }
+  .px-timer {
+    margin-top: 18px;
+    font-size: 16px;
+  }
+  .px-amt {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .px-seal {
+    width: 80px;
+    height: 80px;
+  }
+  .px-msg {
+    padding: 56px 18px 26px;
+  }
+  .px-late .px-msg {
+    padding-top: 30px;
+  }
+  .px-go {
+    width: 100%;
+    min-width: 0;
+  }
+  .px-acts {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .px-back {
+    justify-content: center;
+  }
+}

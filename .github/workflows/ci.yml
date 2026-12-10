@@ -1,0 +1,66 @@
+# CI: lint, typecheck, format, unit and integration tests (with Postgres and the image storage as
+# services), and the production build. Runs on every push to main and on every pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: marketplace
+          POSTGRES_PASSWORD: marketplace
+          POSTGRES_DB: marketplace
+        # Same port as docker-compose.yml, so every default URL in the repo works unchanged.
+        ports:
+          - 5445:5432
+        options: >-
+          --health-cmd "pg_isready -U marketplace"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+      # Image storage, same image and credentials as docker-compose.yml.
+      storage:
+        image: rustfs/rustfs:1.0.7
+        env:
+          RUSTFS_ACCESS_KEY: marketplace
+          RUSTFS_SECRET_KEY: marketplace-secret
+        ports:
+          - 9445:9000
+        options: >-
+          --health-cmd "curl -sf http://127.0.0.1:9000/health/ready"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      - name: Unit and integration tests
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
+        env:
+          APP_ENV: local
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000

@@ -1,0 +1,365 @@
+/* What the panel types over: boxed fields, the number and the name with a dashed line under them, the stock's
+   minus and plus, the on/off switch. For every form of the panel. */
+.pn-in {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--pn-edge);
+  background: var(--surface-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+@media (hover: hover) {
+  .pn-in:hover {
+    border-color: var(--ink-2);
+  }
+}
+.pn-in:is(:focus, :focus-visible) {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px var(--violet-tint);
+}
+:is(.pn-in, .pn-attr input):not(:focus) {
+  text-overflow: ellipsis;
+}
+/* a field with an error: the sentence of the server under it, and the edge of the field in the same colour */
+:is(.pn-f, .pn-rule, .pn-sec, .pn-promise) .co-err {
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+}
+.pn-in[aria-invalid='true'] {
+  border-color: var(--move-down);
+  box-shadow: inset 0 0 0 1px var(--move-down);
+}
+.pn-in[aria-invalid='true']:is(:focus, :focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px var(--move-down),
+    0 0 0 4px var(--violet-tint);
+}
+.pn-num:has([aria-invalid='true']),
+.pn-name[aria-invalid='true'] {
+  border-color: var(--move-down);
+  border-bottom-style: solid;
+}
+.pn-step:has([aria-invalid='true']) {
+  box-shadow: 0 0 0 2px var(--move-down);
+}
+.pn-attr input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 2px var(--move-down);
+}
+.pn-attrs + .co-err {
+  margin-top: -10px;
+}
+.pn-rule:has(.co-err) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding-bottom: 16px;
+}
+.pn-rule:has(.co-err) label {
+  flex: 1;
+}
+.pn-rule .co-err {
+  flex: 1 0 100%;
+}
+.pn-in::placeholder {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+select.pn-in {
+  text-overflow: ellipsis;
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c89b8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+[data-theme='dark'] select.pn-in option {
+  background: #1b1b4d;
+}
+.pn-f {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.pn-f > label:not(.pn-num),
+legend.l {
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.pn-f small,
+.pn-hint {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.pn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+/* what can be typed over is type, with a dashed line under it */
+.pn-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  width: fit-content;
+  cursor: text;
+  color: var(--ink);
+  border-bottom: 1.5px dashed var(--pn-edge);
+  transition: border-color 0.15s ease;
+}
+.pn-num > span {
+  font-size: 15px;
+  font-weight: 700;
+}
+.pn-num input {
+  width: auto;
+  max-width: 6em;
+  field-sizing: content;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  outline: none;
+}
+.pn-num input[size='8'] {
+  font-size: 25px;
+}
+.pn-num input[size='9'] {
+  font-size: 22px;
+}
+@media (hover: hover) {
+  .pn-num:hover {
+    border-color: currentColor;
+  }
+}
+.pn-num,
+.pn-name,
+.pn-val {
+  --ring: var(--violet);
+}
+:is(.pn-num, .pn-val):has(input:focus-visible),
+.pn-name:focus,
+.pn-fill:has(:focus) {
+  border-color: transparent;
+  border-radius: 10px;
+  outline: 2.5px solid var(--ring);
+  outline-offset: 0;
+  box-shadow: none;
+}
+/* the ring stays off the figures: the room inside is taken from outside, so nothing moves */
+:is(.pn-num, .pn-val):has(input:focus-visible) {
+  padding-inline: 7px;
+  margin-inline: -7px;
+}
+.pn-val .pn-num:has(input:focus-visible) {
+  padding-inline: 0;
+  margin-inline: 0;
+  outline: none;
+}
+.pn-name:focus {
+  width: calc(100% + 16px);
+  padding-inline: 8px;
+  margin-inline: -8px;
+}
+:is(.pn-num, .pn-fill, .pn-step, .pn-bfind, .pn-attr) input:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+.pn-name {
+  width: 100%;
+  min-height: 50px;
+  padding: 4px 0 8px;
+  border: 0;
+  border-bottom: 1.5px dashed var(--pn-edge);
+  border-radius: 0;
+  background: none;
+  color: var(--qd);
+  font: inherit;
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  outline: none;
+  display: block;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+}
+@media (hover: hover) {
+  .pn-name:hover {
+    border-color: currentColor;
+  }
+}
+/* stock: minus, number, plus */
+.pn-step {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(34px, auto) 44px;
+  align-items: center;
+  width: max-content;
+  height: 44px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.pn-step button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pn-step button::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  box-shadow: 0 1px 3px rgba(40, 20, 60, 0.22);
+}
+[data-theme='dark'] .pn-paper .pn-step button::before {
+  background: rgba(255, 255, 255, 0.12);
+}
+.pn-step button svg {
+  position: relative;
+}
+.pn-step button:active::before {
+  transform: scale(0.94);
+}
+.pn-step button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.pn-step input {
+  width: 100%;
+  min-width: 34px;
+  field-sizing: content;
+  height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+}
+.pn-step:has(input:focus) {
+  outline: 2.5px solid var(--ring, var(--violet));
+  outline-offset: 2px;
+}
+.pn-step button:focus-visible {
+  outline-offset: -1px;
+  border-radius: 999px;
+}
+/* on sale or hidden */
+.pn-sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pn-sw i {
+  flex: 0 0 auto;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--pn-edge);
+  transition: background-color 0.15s ease;
+}
+.pn-sw i::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+.pn-sw[aria-checked='true'] i {
+  background: #2f8a58;
+}
+.pn-sw[aria-checked='true'] i::after {
+  transform: translateX(20px);
+}
+.pn-gem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+.pn-gem i,
+.pn-q i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--qr);
+  box-shadow: 0 0 0 1px rgba(60, 30, 8, 0.18);
+}
+.pn-out {
+  color: var(--move-down);
+  font-weight: 800;
+}
+.pn-who {
+  display: block;
+}
+.pn-who strong {
+  display: block;
+  text-wrap: balance;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+.pn-who .x {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 699px) {
+  .pn-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

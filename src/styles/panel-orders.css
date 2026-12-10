@@ -1,0 +1,805 @@
+/* The orders of the panel (the panel prototype): the pile of letters, the lists and the page of one order, on
+   panel.css. The order's chat is the site's (pd-*). */
+
+/* --- the letter --- */
+.pn-pile:focus,
+.pn-order > aside:focus,
+.pn-ask:focus {
+  outline: none; /* the focus is only sent there, to go on from */
+}
+.pn-mail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pn-mail li:has(.pn-letter) {
+  margin-bottom: 8px;
+}
+.pn-letter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
+  gap: 0 32px;
+  align-items: center;
+  padding: 36px 40px 30px;
+  border-radius: 22px;
+  border: 1px solid var(--parch-edge);
+  box-shadow:
+    0 14px 32px rgba(74, 44, 16, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 0 22px rgba(160, 110, 50, 0.18);
+}
+.pn-letter::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed var(--parch-stitch);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.pn-letter > * {
+  position: relative;
+}
+.pn-art {
+  position: relative;
+  justify-self: start;
+}
+.pn-slot {
+  width: 132px;
+  height: 132px;
+  border-radius: 26px;
+  --qg: rgba(240, 176, 74, 0.35);
+}
+.pn-slot .in {
+  border-radius: 23px;
+}
+.pn-qty {
+  position: absolute;
+  right: -12px;
+  bottom: -10px;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--item-tag);
+  background: linear-gradient(180deg, var(--item-tag-1), var(--item-tag-2));
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 196, 90, 0.55),
+    0 4px 10px rgba(60, 28, 8, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+.pn-to {
+  margin: 0;
+  font-size: 16px;
+  color: var(--parch-ink-2);
+}
+.pn-nick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+.pn-nick strong {
+  font-size: 46px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.pn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--parch-ink-2);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--parch-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .pn-copy:hover {
+    background: rgba(255, 255, 255, 0.85);
+  }
+}
+.pn-what {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.pn-what span {
+  font-weight: 500;
+  color: var(--parch-ink-2);
+  white-space: nowrap;
+}
+.pn-pieces {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.pn-pieces li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pn-pieces .islot {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  padding: 2px;
+}
+.pn-pieces .in {
+  border-radius: 8px;
+}
+/* the postmark: until when it should be sent */
+.pn-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--parch-active);
+}
+.pn-wave {
+  width: 74px;
+  margin-right: -14px;
+  opacity: 0.55;
+}
+.pn-stamp {
+  position: relative;
+  width: 146px;
+  height: 146px;
+}
+.pn-stamp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pn-stamp p {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.pn-stamp strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+/* a word in the place of the hour: off the circle */
+.pn-mark.is-word .pn-stamp strong {
+  font-size: 20px;
+}
+.pn-letter.is-late .pn-mark,
+.pn-letter.is-back .pn-mark {
+  color: var(--pn-bad);
+}
+.pn-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1.5px dashed var(--parch-stitch);
+}
+.pn-said {
+  margin: 0;
+  flex: 1 1 260px;
+  font-size: 15.5px;
+  color: var(--parch-ink-2);
+}
+.pn-said q {
+  color: var(--parch-ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+/* a long message is read in the chat */
+.pn-said:has(q) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.pn-foot .pn-acts {
+  align-items: center;
+}
+.pn-letter .pn-btn2 {
+  color: var(--parch-ink);
+  border-color: var(--parch-ink-2);
+}
+@media (hover: hover) {
+  .pn-letter .pn-btn2:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+}
+/* orange on parchment is 1.9:1, so here the button also has an edge */
+.pn-letter .btn-cta {
+  min-height: 52px;
+  height: auto;
+  padding: 8px 24px;
+  font-size: 17px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: inset 0 0 0 1.5px #a8460c;
+}
+.pn-letter :is(a, button):focus-visible {
+  outline-color: var(--parch-focus);
+}
+.pn-ask {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  text-wrap: balance;
+  overflow-wrap: anywhere; /* a nick of 20 wide letters */
+}
+.pn-ask small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--parch-ink-2);
+}
+/* sent: the stamp comes down, then the letter leaves */
+.pn-letter.is-sent {
+  animation: pn-go 0.5s 0.95s cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
+}
+.pn-letter.is-sent .pn-stamp {
+  animation: pn-hit 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pn-letter.is-sent .pn-mark {
+  color: var(--pn-good);
+}
+@keyframes pn-hit {
+  from {
+    transform: scale(1.7) rotate(-14deg);
+    opacity: 0;
+  }
+}
+@keyframes pn-go {
+  to {
+    transform: translateX(46vw) rotate(3deg);
+    opacity: 0;
+  }
+}
+
+/* the Pix the owner has to give back: a notice, so it never looks like a letter to send */
+.pn-refund {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 18px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--move-down) 45%, transparent);
+  background: var(--move-down-bg);
+}
+.pn-refund h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.pn-refund p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.pn-refund a {
+  padding: 12px 0; /* inside a sentence, and still easy to touch */
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* the letters below it in the pile */
+.pn-next {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 84px;
+  padding: 12px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .pn-next:hover {
+    border-color: var(--bronze-2);
+  }
+}
+/* closed letters, under the open one */
+.pn-mail .pn-next {
+  border-color: var(--parch-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 5px 14px rgba(74, 44, 16, 0.1);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .pn-mail .pn-next:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 10px 20px rgba(74, 44, 16, 0.18);
+  }
+}
+.pn-mail .pn-next :is(.x, .pn-when, .pn-go) {
+  color: var(--parch-ink-2);
+}
+.pn-mail .pn-next .pn-when b {
+  color: var(--parch-ink);
+}
+.pn-mail .pn-new {
+  background: linear-gradient(180deg, var(--item-tag-1), var(--item-tag-2));
+  color: var(--item-tag);
+}
+.pn-mail .pn-next:focus-visible {
+  outline-color: var(--parch-focus);
+}
+.pn-s56 {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+.pn-s56 .in {
+  border-radius: 11px;
+}
+.pn-next strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pn-next span.x {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.pn-when {
+  text-align: right;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.pn-when b {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+}
+.pn-new {
+  flex: none;
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--orange-tint-strong);
+  color: var(--on-orange-tint);
+  font-size: 13.5px;
+  font-weight: 800;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.pn-go {
+  display: inline-flex;
+  color: var(--ink-3);
+}
+.pn-empty {
+  padding: 44px 28px;
+  border-radius: 22px;
+  border: 1.5px dashed var(--pn-edge);
+  text-align: center;
+}
+.pn-empty strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.pn-empty p {
+  margin: 6px auto 0;
+  max-width: 46ch;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+/* closed rows */
+.pn-list .pn-next {
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .pn-list .pn-next:hover {
+    background: var(--surface-hover);
+  }
+}
+.pn-auto {
+  margin: 0 0 14px;
+}
+
+/* --- one order --- */
+.pn-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 28px;
+  align-items: start;
+  margin-top: 22px;
+}
+/* The letter is read first, and it is on the right. */
+.pn-order > aside {
+  grid-row: 1;
+  grid-column: 2;
+}
+.pn-order .pn-letter {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  padding: 32px 30px 28px;
+}
+.pn-order .pn-mark {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+}
+.pn-order .pn-wave {
+  display: none;
+}
+.pn-order .pn-addr {
+  grid-column: 1 / -1;
+}
+.pn-order .pn-nick strong {
+  font-size: 38px;
+}
+.pn-order .pn-foot {
+  width: 100%;
+  margin-top: 0;
+  flex-direction: column;
+  align-items: stretch;
+}
+.pn-order .pn-foot .pn-acts {
+  flex-direction: column;
+  align-items: stretch;
+}
+.pn-order .pn-said,
+.pn-order .pn-ask {
+  flex: none;
+}
+.pn-order .pd-log {
+  height: 500px;
+}
+.pn-order .pd-chat {
+  box-shadow: var(--shadow-strip);
+}
+.pn-own {
+  margin-top: 20px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+}
+.pn-own h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.pn-own dl {
+  margin: 0 0 16px;
+}
+.pn-own dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 16px;
+  min-height: 48px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.pn-own dt {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.pn-own dd {
+  margin: 0;
+  max-width: 100%;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+.pn-own dl:last-child {
+  margin-bottom: -8px;
+}
+.pn-own dl:last-child div:last-child {
+  border-bottom: 0;
+}
+.pn-own dl div > * {
+  flex: 0 1 auto;
+  min-width: auto;
+}
+.pn-own .pn-acts > * {
+  flex: 1 1 auto;
+}
+/* what the buyer said about the item, under the last line of the list */
+.pn-rev {
+  margin-top: -16px;
+  padding: 14px 0 0;
+}
+.pn-rev h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.pn-stars {
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--star);
+}
+.pn-stars span + span {
+  color: var(--ink-faint);
+}
+.pn-rev q {
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pn-rev-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.pn-rev-go .pn-txt {
+  margin: 0 -4px;
+}
+.pn-rev:last-child .pn-rev-go {
+  margin-bottom: -8px;
+}
+.pn-rev-go p {
+  margin: 11px 0 0; /* on the line of the button, or off the comment when the button goes below */
+  font-size: 15px;
+  color: var(--ink-2);
+}
+@media (max-width: 1099px) {
+  .pn-order {
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 20px;
+  }
+  .pn-wave {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .pn-order {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pn-order > aside {
+    grid-column: 1;
+  }
+  .pn-letter {
+    grid-template-columns: 116px minmax(0, 1fr) auto;
+    gap: 0 24px;
+    padding: 30px 30px 26px;
+  }
+  .pn-slot {
+    width: 108px;
+    height: 108px;
+    border-radius: 23px;
+  }
+  .pn-slot .in {
+    border-radius: 20px;
+  }
+  .pn-nick strong {
+    font-size: 36px;
+  }
+  /* Its size leaves 4 px between the widest words and the circle, also where the letters come out 10% wider. */
+  .pn-stamp {
+    width: 128px;
+    height: 128px;
+  }
+  .pn-stamp strong {
+    font-size: 25px;
+  }
+  .pn-stamp p {
+    font-size: 13px;
+  }
+  .pn-mark.is-word .pn-stamp strong {
+    font-size: 16px;
+  }
+  .pn-stamp .w {
+    display: none;
+  }
+  /* a wide last line: smaller and nearer to the middle, off the circle */
+  .pn-stamp .is-wide {
+    padding-bottom: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 699px) {
+  .pn-mail .pn-letter,
+  .pn-order .pn-letter {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px 14px;
+    padding: 20px 22px;
+  }
+  /* the one that opens comes whole into what the header and the bar leave */
+  .pn-letter {
+    scroll-margin: -36px 0 -84px;
+  }
+  .pn-mail .pn-stamp {
+    width: 112px;
+    height: 112px;
+  }
+  .pn-mail .pn-stamp p {
+    font-size: 12px;
+  }
+  .pn-mail .pn-stamp strong {
+    font-size: 23px;
+  }
+  .pn-mail .pn-slot {
+    width: 88px;
+    height: 88px;
+    border-radius: 20px;
+  }
+  .pn-mail .pn-slot .in {
+    border-radius: 17px;
+  }
+  .pn-mail .pn-mark {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .pn-mail .pn-addr {
+    grid-column: 1 / -1;
+  }
+  .pn-nick strong {
+    font-size: 34px;
+  }
+  .pn-nick {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pn-copy {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+  .pn-copy span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .pn-what {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+  .pn-to {
+    font-size: 15px;
+  }
+  .pn-pieces {
+    gap: 6px 11px;
+    font-size: 14.5px;
+  }
+  .pn-pieces li {
+    gap: 6px;
+  }
+  .pn-pieces .islot {
+    width: 34px;
+    height: 34px;
+  }
+  .pn-foot {
+    margin-top: 2px;
+    padding-top: 12px;
+    gap: 10px;
+  }
+  .pn-said {
+    flex-basis: 100%;
+  }
+  .pn-foot .pn-acts {
+    width: 100%;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  .pn-foot .pn-acts > * {
+    width: 100%;
+  }
+  .pn-foot .pn-acts.is-ask {
+    flex-direction: column;
+  }
+  .pn-refund {
+    grid-template-columns: 56px minmax(0, 1fr);
+    padding: 16px;
+  }
+  .pn-refund .pn-btn2 {
+    grid-column: 1 / -1;
+  }
+  .pn-letter .pn-btn2 {
+    white-space: normal;
+  }
+  .pn-next {
+    padding: 12px 14px;
+    gap: 12px;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+  }
+  .pn-next .pn-go {
+    display: none;
+  }
+  .pn-next strong {
+    font-size: 17px;
+  }
+  .pn-order .pd-log {
+    height: 400px;
+  }
+  .pn-new {
+    margin-left: 0;
+  }
+  .pn-next strong {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+  }
+}
+@media (max-width: 359px) {
+  .pn-next {
+    grid-template-columns: 56px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .pn-when {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+  .pn-when b {
+    display: inline;
+    margin-right: 6px;
+    font-size: 15.5px;
+  }
+}

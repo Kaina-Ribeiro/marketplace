@@ -1,0 +1,739 @@
+/* The panel of the seller and the owner (pn-*), on the site's tokens and classes: the panel prototype.
+   This file is what every screen of it stands on: header, menu, page, buttons, list, message and dialog.
+   Fields that edit something are in panel-fields.css, the screens of the orders in panel-orders.css; another
+   part of the panel brings a file of its own (panel-index.css).
+
+   Orange is only for "Marcar como enviado no correio do jogo". The other strong button is the leather tag
+   (pn-lbtn). Up to 699 px the menu is the bar at the bottom. */
+:root {
+  /* Field borders that reach 3:1; the site's --line-strong does not. */
+  --pn-edge: color-mix(in srgb, var(--ink-3) 78%, transparent);
+  /* Wrong and right on the parchment, which is the same paper in both themes. */
+  --pn-bad: #8c3b2b;
+  --pn-good: #1f6b43;
+  --pn-soft: 0 0 0 1px var(--item-border), 0 8px 20px rgba(90, 50, 30, 0.1);
+  --pn-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .10 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* The whole panel, with the site's wrapper: header, page, bar, message and dialogs. */
+.pn {
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip; /* a letter leaves by the side */
+}
+.pn :is(a, button, input, select, label) {
+  touch-action: manipulation; /* pressed twice is two, not a zoom */
+}
+.pn * {
+  min-width: 0;
+}
+/* The counter comes from shell.css, before the line above. */
+.pn .pn-n {
+  min-width: 22px;
+}
+.pn svg {
+  flex: none;
+}
+.pn [hidden] {
+  display: none !important;
+}
+/* What Tab reaches is never under the header or a bar. */
+html:has(.pn-hd) {
+  scroll-padding: calc(var(--header-height) + 48px) 0 96px;
+}
+/* Under a dialog, and under a sheet of the phone (is-locked), the page stays still. */
+html.is-locked,
+html.is-locked body,
+html:has(.pn-dlg[open]) {
+  overflow: hidden;
+}
+/* The game's parchment. */
+.pn-parch {
+  color: var(--parch-ink);
+  background:
+    var(--pn-noise),
+    radial-gradient(
+      120% 150% at 50% 38%,
+      var(--parch-1) 0%,
+      var(--parch-2) 52%,
+      var(--parch-3) 86%,
+      var(--parch-4) 100%
+    );
+}
+
+/* --- header --- */
+.pn-hd {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.pn-nav {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+  margin-left: 20px;
+}
+.pn-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  color: var(--night-text-2);
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .pn-nav a:hover {
+    color: var(--white);
+  }
+}
+.pn-nav a[aria-current] {
+  color: var(--white);
+}
+.pn-nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--gold-2);
+}
+.pn-hd .lnk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pn-hd .it-brand {
+  min-height: 44px;
+}
+.pn-hd .it-thm {
+  width: 44px;
+  height: 44px;
+}
+.pn-bar {
+  display: none;
+}
+.pn-hd .fl-acc-drop a {
+  display: none;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--night-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .pn-hd .fl-acc-drop a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* --- page --- */
+.pn-page:focus {
+  outline: none;
+}
+/* the meta has viewport-fit=cover, so the bottom bar can stand above the iPhone's home line; on its side, the notch needs room */
+.pn-page {
+  position: relative;
+}
+.pn-hd,
+.pn-page {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.pn-band {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 640px;
+  background: linear-gradient(
+    180deg,
+    var(--sky-ground) 0%,
+    var(--sky-ground-2) 48%,
+    var(--surface-page) 100%
+  );
+  pointer-events: none;
+}
+.pn-main {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 36px 20px 96px;
+}
+.pn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+}
+.pn-h1 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.pn-lead {
+  margin: 6px 0 0;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+.pn-h2 {
+  margin: 30px 0 12px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.pn-acts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: -14px 0 2px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .pn-back:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.pn-tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  margin: 22px 0 20px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  box-shadow: var(--pn-soft);
+}
+.pn-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .pn-tab:hover {
+    color: var(--ink);
+    background: var(--surface-hover);
+  }
+}
+.pn-tab:is([aria-pressed='true'], [aria-current]) {
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
+.pn-tab b {
+  margin-left: 7px;
+  opacity: 0.88;
+}
+.pn-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 22px 0 20px;
+}
+.pn-filter .pn-tabs {
+  margin: 0;
+}
+.pn-nb {
+  white-space: nowrap;
+}
+/* why a button did nothing (SendProblem) */
+.pn-err {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--move-down);
+  font-weight: 700;
+}
+/* the two supporting buttons: an outline, and the leather tag that carries the item's quantity in the game */
+.pn-btn2 {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pn-edge);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .pn-btn2:hover {
+    background: var(--surface-card);
+    border-color: var(--ink-2);
+  }
+}
+.pn-btn2.is-bad {
+  color: var(--move-down);
+  border-color: currentColor;
+}
+@media (hover: hover) {
+  .pn-btn2.is-bad:hover {
+    background: var(--move-down-bg);
+  }
+}
+.pn-btn2.is-sm {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.pn-lbtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--item-tag-1), var(--item-tag-2));
+  color: var(--item-tag);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 196, 90, 0.5),
+    inset 0 1px 0 rgba(255, 226, 160, 0.28),
+    0 5px 14px rgba(60, 26, 6, 0.26);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+.pn-lbtn.is-lg {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.pn-lbtn.is-lg:has(svg) {
+  padding-left: 18px;
+}
+@media (hover: hover) {
+  .pn-lbtn:hover {
+    color: #fff;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 214, 120, 0.85),
+      inset 0 1px 0 rgba(255, 226, 160, 0.4),
+      0 7px 18px rgba(60, 26, 6, 0.34);
+  }
+}
+.pn-lbtn:active {
+  transform: translateY(1px);
+}
+.pn-lbtn:disabled {
+  filter: saturate(0.2);
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* --- plain list --- */
+.pn-list {
+  border-radius: 22px;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-strip);
+  overflow: clip;
+}
+.pn-list ul,
+.pn-list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pn-list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+.pn-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 320px;
+}
+.pn-search svg {
+  position: absolute;
+  left: 16px;
+  color: var(--ink-3);
+}
+.pn-search .pn-in {
+  padding-left: 46px;
+  border-radius: 999px;
+}
+.pn-more {
+  margin: 18px auto 0;
+  display: flex;
+}
+.pn-none {
+  margin: 0;
+  padding: 64px 20px 76px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+.pn-none,
+.pn-none p {
+  text-wrap: balance;
+}
+.pn-none p {
+  margin: 0;
+}
+.pn-none.is-plain {
+  padding: 40px 20px;
+  color: var(--ink-2);
+}
+.pn-txt {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--violet);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+a.pn-txt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .pn-txt:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.pn-txt.is-soft {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .pn-txt.is-soft:hover {
+    color: var(--move-down);
+  }
+}
+
+/* --- message and dialog --- */
+.pn-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  transform: translate(-50%, 20px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px 12px 22px;
+  border-radius: 16px;
+  background: var(--sky-2);
+  color: var(--night-text);
+  font-weight: 700;
+  box-shadow: 0 18px 40px rgba(5, 4, 20, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+}
+.pn-toast.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.pn-toast span {
+  text-wrap: pretty;
+}
+.pn-toast:not(:has(button)) {
+  padding-inline: 22px;
+  text-align: center;
+}
+.pn-toast button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+/* beside the "×" of an open sheet of the phone: as thin as it, so the picture stays in sight */
+.pn-toast.is-paper {
+  gap: 6px;
+  padding: 0 0 0 18px;
+  border-radius: 22px;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: left;
+}
+.pn-toast.is-paper:not(:has(button)) {
+  min-height: 44px;
+  padding-right: 18px;
+}
+.pn-toast.is-paper button {
+  padding: 0 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.pn-dlg {
+  width: min(520px, calc(100vw - 32px));
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(5, 4, 20, 0.4);
+}
+/* the keyboard is open: in the middle of what is left of the screen, and the field is in sight */
+.is-typing .pn-dlg {
+  top: var(--pn-vtop);
+  bottom: auto;
+  max-height: calc(var(--pn-vh) - 16px);
+  margin-top: max(8px, calc((var(--pn-vh) - 100%) / 2));
+  overflow-y: auto;
+}
+.pn-dlg::backdrop {
+  background: rgba(10, 11, 38, 0.62);
+}
+.pn-dlg h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.pn-dlg p,
+.pn-dlg ul {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+}
+.pn-dlg ul {
+  padding-left: 20px;
+}
+.pn-dlg .co-check {
+  margin-bottom: 20px;
+}
+.pn-dlg .co-field {
+  margin-bottom: 16px;
+}
+.pn-dlg .co-field + .pn-acts {
+  margin-top: 24px;
+}
+.pn-dlg .co-err {
+  margin: 0;
+  color: var(--move-down);
+}
+.pn-dlg .co-ok {
+  margin: 0;
+  color: var(--stock-ok);
+}
+.pn-dlg .pn-bad {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #a3402c;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pn-dlg .pn-bad:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 1099px) {
+  .pn-nav {
+    margin-left: 8px;
+  }
+  .pn-hd.it-hd .it-hd-wide {
+    display: inline-flex !important;
+  }
+}
+@media (max-width: 899px) {
+  .pn-hd.it-hd .lnk.it-hd-wide {
+    display: none !important;
+  }
+  .pn-hd .fl-acc-drop a {
+    display: flex;
+  }
+}
+@media (max-width: 699px) {
+  html:has(.pn-hd) {
+    scroll-padding-bottom: calc(160px + env(safe-area-inset-bottom));
+  }
+  .pn-hd .pn-nav {
+    display: none;
+  }
+  .pn-hd .fl-acc {
+    padding: 0 5px;
+  }
+  /* still the button's name */
+  .pn-hd .fl-acc-n {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0 0 0 0);
+  }
+  .pn-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    background: var(--sky-1);
+    border-top: 1px solid var(--night-line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pn-bar a {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 64px;
+    color: var(--night-text-2);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .pn-bar a[aria-current] {
+    color: #fff;
+  }
+  .pn-bar a[aria-current]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24%;
+    right: 24%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--gold-2);
+  }
+  .pn-bar .pn-n {
+    position: absolute;
+    top: 7px;
+    left: calc(50% + 8px);
+    min-width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+  .pn-main {
+    padding: 18px 16px calc(120px + env(safe-area-inset-bottom));
+  }
+  .pn-h1 {
+    font-size: 32px;
+  }
+  .pn-lead {
+    font-size: 16px;
+  }
+  .pn-back {
+    margin-top: -10px;
+  }
+  .pn-filter {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 12px 0;
+  }
+  .pn-tabs {
+    width: 100%;
+    margin: 12px 0;
+    padding: 4px;
+  }
+  .pn-tab {
+    flex: 1 1 auto;
+    padding: 0 8px;
+    font-size: 14.5px;
+  }
+  .pn-search {
+    flex: 1 1 100%;
+  }
+  .pn-top .pn-acts {
+    width: 100%;
+  }
+  .pn-top .pn-acts > * {
+    flex: 1;
+    width: auto;
+  }
+  /* the keyboard is open (PhoneKeyboard): nothing of ours stands between it and the field */
+  .is-typing .pn-bar {
+    visibility: hidden;
+  }
+  .pn-toast {
+    top: 76px;
+    bottom: auto;
+    max-width: calc(100vw - 24px);
+    outline: 1px solid rgba(255, 255, 255, 0.24); /* never over the orange button */
+  }
+  .pn-dlg {
+    padding: 22px;
+  }
+  .pn-dlg .pn-acts > * {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 359px) {
+  .pn-toast.is-paper {
+    padding: 4px 4px 4px 14px;
+    border-radius: 18px;
+    font-size: 14px;
+  }
+  .pn-toast.is-paper button {
+    padding: 0 12px;
+    border-radius: 14px;
+  }
+  .pn-top .pn-acts > * {
+    padding-inline: 12px;
+  }
+}
